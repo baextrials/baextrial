@@ -1,263 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account & Time Manager</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b12">
+<title>BaexHub UGC Finder V3 Live</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-
-  body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 16px;
-    color: #e5e7eb;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 720px;
-    background: rgba(17, 24, 39, 0.75);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(139, 92, 246, 0.35);
-    border-radius: 18px;
-    padding: 28px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  }
-
-  h1 {
-    font-size: 1.6rem;
-    margin-bottom: 6px;
-    background: linear-gradient(90deg, #a78bfa, #22d3ee);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .subtitle { font-size: 0.85rem; color: #9ca3af; margin-bottom: 22px; }
-
-  /* ---- Form ---- */
-  .form-group {
-    display: grid;
-    grid-template-columns: 1fr 170px auto;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  input {
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid rgba(139, 92, 246, 0.4);
-    background: rgba(31, 41, 55, 0.8);
-    color: #f3f4f6;
-    font-size: 0.95rem;
-    outline: none;
-    transition: 0.2s;
-    width: 100%;
-  }
-
-  input:focus { border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2); }
-  input::placeholder { color: #6b7280; }
-
-  button {
-    cursor: pointer;
-    border: none;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: 0.2s;
-  }
-
-  .btn-add {
-    padding: 12px 22px;
-    background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-    color: #fff;
-    white-space: nowrap;
-  }
-  .btn-add:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(139, 92, 246, 0.45); }
-  .btn-add:active { transform: translateY(0); }
-
-  /* ---- Table ---- */
-  .table-wrap { border-radius: 12px; overflow: hidden; border: 1px solid rgba(139, 92, 246, 0.25); }
-
-  table { width: 100%; border-collapse: collapse; }
-
-  thead {
-    background: rgba(139, 92, 246, 0.18);
-  }
-  th {
-    text-align: left;
-    padding: 14px 16px;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #c4b5fd;
-  }
-
-  td { padding: 14px 16px; font-size: 0.95rem; border-top: 1px solid rgba(255,255,255,0.06); }
-
-  tbody tr { transition: 0.15s; }
-  tbody tr:hover { background: rgba(139, 92, 246, 0.08); }
-
-  .name-cell { font-weight: 600; color: #f9fafb; }
-
-  .time-badge {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgba(34, 211, 238, 0.15);
-    color: #67e8f9;
-    font-family: 'Courier New', monospace;
-    font-size: 0.9rem;
-    font-weight: 700;
-    border: 1px solid rgba(34, 211, 238, 0.35);
-  }
-
-  .btn-del {
-    padding: 7px 14px;
-    background: rgba(239, 68, 68, 0.15);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    font-size: 0.82rem;
-  }
-  .btn-del:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
-
-  .empty {
-    text-align: center;
-    padding: 36px 16px;
-    color: #6b7280;
-    font-size: 0.9rem;
-  }
-
-  .footer-info {
-    margin-top: 16px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    color: #9ca3af;
-  }
-
-  @media (max-width: 560px) {
-    .form-group { grid-template-columns: 1fr; }
-    th:nth-child(3), td:nth-child(3) { display: none; }
-  }
+:root{--bg:#080a10;--panel:#111622;--line:#283244;--txt:#f4f6fb;--muted:#91a0b5;--red:#ff3855;--green:#52e0a5;--amber:#ffc56a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#451321 0,transparent 34%),radial-gradient(ellipse at 0 25%,#18203a 0,transparent 38%),var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}.wrap{max-width:1240px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0 20px;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.13em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff667a,#a50029);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #ff334f44}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.25em}.live{font-size:10px;border:1px solid #315a4d;color:var(--green);padding:7px 10px;border-radius:30px;font-weight:900;letter-spacing:.1em}
+.hero{padding:38px 0 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center}.eyebrow{font-size:10px;letter-spacing:.23em;color:#ff7185;font-weight:950;text-transform:uppercase}h1{font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.06em;margin:12px 0}h1 span{color:var(--red)}p{color:var(--muted)}.hero p{max-width:650px;margin:0}.heroBox{min-height:150px;border:1px solid #552638;border-radius:20px;background:linear-gradient(135deg,#32121e,#121a2a);display:grid;place-items:center;position:relative;overflow:hidden}.heroBox:before,.heroBox:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ff526a55;border-radius:50%}.heroBox:after{width:270px;height:270px}.core{z-index:1;width:82px;height:82px;border-radius:25px;background:linear-gradient(145deg,#ff657c,#970020);display:grid;place-items:center;font-size:36px;transform:rotate(-9deg);box-shadow:0 0 60px #ff334f66}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:8px 0 20px}.stat,.panel,.card{background:linear-gradient(145deg,#151b28,#0f131d);border:1px solid var(--line);border-radius:15px}.stat{padding:14px}.stat b{font-size:25px;display:block}.stat span{color:var(--muted);font-size:11px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 12px}.search{flex:1;min-width:200px}.search input,select,.field{width:100%;background:#111826;border:1px solid var(--line);color:var(--txt);padding:11px 12px;border-radius:10px;outline:none}.search input:focus,select:focus,.field:focus{border-color:var(--red)}select{width:auto;min-width:135px}.tabs{display:flex;gap:7px;overflow:auto;margin:10px 0}.tab,.btn,.smallbtn{cursor:pointer;border:1px solid var(--line);background:#151c2a;color:#aeb9ca;border-radius:9px;padding:9px 13px;font-weight:800;font-size:12px;white-space:nowrap}.tab.active{background:#3a1522;border-color:#a52d49;color:white}.notice{padding:12px 14px;background:#211b12;border:1px solid #5b4828;color:#eacb91;border-radius:11px;font-size:11px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{overflow:hidden}.visual{height:145px;background:radial-gradient(circle at 50% 40%,#452130,#171c29 70%);display:grid;place-items:center;position:relative}.emoji{font-size:57px;filter:drop-shadow(0 10px 18px #0009)}.thumb{width:100%;height:100%;object-fit:cover}.pill{position:absolute;top:11px;left:11px;font-size:9px;font-weight:950;letter-spacing:.08em;padding:5px 8px;border-radius:6px;background:#32202b;color:#ff9aad}.pill.free{background:#12382d;color:#80f0bd}.pill.verified{left:auto;right:11px;background:#12382d;color:#80f0bd}.body{padding:13px}.body h3{margin:0 0 3px;font-size:15px}.muted{color:var(--muted);font-size:11px}.details{display:grid;gap:5px;margin:12px 0;color:#c5cedb;font-size:11px}.details span{color:var(--muted)}.actions{display:flex;gap:7px}.btn{flex:1;text-align:center;text-decoration:none;color:white}.btn.primary{background:linear-gradient(120deg,#ff405d,#bf1034);border:0}.empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);padding:38px;color:var(--muted);border-radius:14px}
+.pager{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{color:var(--muted);font-size:12px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}.sectionHead h2{font-size:18px;margin:0}.sectionHead small{color:var(--muted)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{padding:16px}.panel h3{margin:0 0 5px}.panel p{font-size:11px;margin:0 0 12px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .field{flex:1;min-width:160px}.smallbtn{background:#202a3b;border:1px solid #344158;color:#fff}.feedStatus{font-size:11px;color:var(--muted);margin-top:9px;min-height:18px}.file{display:none}footer{border-top:1px solid var(--line);margin-top:30px;padding:16px 0;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.heroBox{min-height:110px}}@media(max-width:560px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}.live{font-size:8px}.hero{padding-top:28px}}
+</style></head>
+<style>
+.live.warn{border-color:#5b4828;color:var(--amber)}.live.err{border-color:#5b2330;color:#ff7185}
+.stat b.sm{font-size:17px;padding-top:6px}.refresh{display:flex;justify-content:flex-end;margin:6px 0 0}
 </style>
-</head>
-<body>
-
-<div class="container">
-  <h1>Account &amp; Time</h1>
-  <p class="subtitle">Tambahkan nama account beserta waktunya.</p>
-
-  <div class="form-group">
-    <input type="text" id="nameInput" placeholder="Nama account..." maxlength="40">
-    <input type="time" id="timeInput">
-    <button class="btn-add" onclick="addAccount()">+ Tambah</button>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Nama</th>
-          <th>Waktu</th>
-          <th>Aksi</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody">
-        <tr><td colspan="3" class="empty">Belum ada data. Tambahkan account pertama kamu 👆</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="footer-info">
-    <span>Total: <b id="totalCount">0</b> account</span>
-    <span id="clock"></span>
-  </div>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">B</div><div>BAEXHUB<small>UGC INTELLIGENCE / V3 LIVE</small></div></div><div class="live" id="live">● MEMUAT…</div></header>
+<section class="hero"><div><div class="eyebrow">Roblox free UGC radar • live</div><h1>Free UGC.<br><span>Update otomatis.</span></h1><p>Daftar free UGC (0 Robux) diambil dari katalog Roblox oleh GitHub Actions, dipisah jadi <b>belum hadir</b> dan <b>sudah hadir</b> lengkap dengan jumlahnya.</p></div><div class="heroBox"><div class="core">✦</div></div></section>
+<section class="stats">
+<div class="stat"><b id="cntUp">0</b><span>Belum hadir</span></div>
+<div class="stat"><b id="cntRel">0</b><span>Sudah hadir</span></div>
+<div class="stat"><b id="cntFree">0</b><span>Free tersedia sekarang</span></div>
+<div class="stat"><b id="updated" class="sm">—</b><span>Update terakhir</span></div>
+</section>
+<div class="toolbar"><div class="search"><input id="q" placeholder="Cari nama item atau kreator..."></div><select id="sort"><option value="new">Terbaru / terdekat</option><option value="name">Nama A–Z</option></select><select id="pageSize"><option value="20">20 per halaman</option><option value="50">50 per halaman</option><option value="100">100 per halaman</option></select></div>
+<div class="tabs"><button class="tab active" data-tab="all" id="tAll">Semua</button><button class="tab" data-tab="upcoming" id="tUp">Belum hadir</button><button class="tab" data-tab="released" id="tRel">Sudah hadir</button></div>
+<div class="notice" id="note">⚠ Bagian <b>belum hadir</b> hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual. Hadiah event yang belum diumumkan tidak ada datanya di mana pun, jadi jumlahnya bisa kecil atau nol.</div>
+<div class="grid" id="cards"></div>
+<div class="pager"><button class="smallbtn" id="prev">← Sebelumnya</button><span id="pageInfo">Halaman 1 dari 1</span><button class="smallbtn" id="next">Berikutnya →</button></div>
+<div class="refresh"><button class="smallbtn" id="refresh">↻ Muat ulang data</button></div>
+<footer><span>BAEXHUB © 2026 • UGC Finder V3 Live</span><span>Sumber: katalog Roblox via GitHub Actions • auto-refresh 5 menit</span></footer>
 </div>
-
 <script>
-  const nameInput = document.getElementById('nameInput');
-  const timeInput = document.getElementById('timeInput');
-  const tableBody = document.getElementById('tableBody');
-  const totalCount = document.getElementById('totalCount');
-
-  let accounts = JSON.parse(localStorage.getItem('accountsTime')) || [];
-
-  function save() {
-    localStorage.setItem('accountsTime', JSON.stringify(accounts));
+const CFG={repo:"USERNAME/REPO",branch:"main"}; // hanya perlu diisi jika halaman TIDAK di github.io
+const $=id=>document.getElementById(id);
+let items=[],meta={},tab="all",page=1;
+const free=()=>true;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(v,f){try{let u=new URL(v||f);return ["https:","http:"].includes(u.protocol)?u.href:f}catch{return f}}
+function ago(iso){let m=Math.round((Date.now()-new Date(iso).getTime())/60000);if(!Number.isFinite(m))return"—";if(m<1)return"baru saja";if(m<60)return m+" menit lalu";if(m<1440)return Math.floor(m/60)+" jam lalu";return Math.floor(m/1440)+" hari lalu"}
+function countdown(d,s){if(s==="released")return"Sudah hadir";if(!d)return"Jadwal belum diumumkan";let t=new Date(d+"T00:00:00").getTime()-Date.now();if(!Number.isFinite(t))return"Jadwal belum valid";if(t<=0)return"Hari ini / cek status";return Math.ceil(t/86400000)+" hari lagi"}
+function sources(){
+  const s=["ugc.json"],h=location.hostname;
+  if(h.endsWith(".github.io")){const u=h.split(".")[0],r=location.pathname.split("/")[1];if(r)s.push(`https://raw.githubusercontent.com/${u}/${r}/main/ugc.json`)}
+  else if(CFG.repo!=="USERNAME/REPO")s.push(`https://raw.githubusercontent.com/${CFG.repo}/${CFG.branch}/ugc.json`);
+  return s;
+}
+function setLive(state){
+  const el=$("live");let cls="live",txt="● LIVE";
+  if(state==="loading")txt="● MEMUAT…";
+  else if(state==="error"){cls+=" err";txt="● GAGAL MEMUAT"}
+  else if(state==="cache"){cls+=" warn";txt="● DATA CACHE"}
+  else if(!meta.updated){cls+=" warn";txt="● MENUNGGU DATA PERTAMA"}
+  else if(Date.now()-new Date(meta.updated).getTime()>3*3600*1000){cls+=" warn";txt="● DATA LAMA"}
+  el.className=cls;el.textContent=txt;
+}
+async function load(){
+  setLive("loading");
+  for(const u of sources()){
+    try{
+      const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+      if(!r.ok)continue;
+      const d=await r.json();
+      if(!d||!Array.isArray(d.items))continue;
+      items=d.items;meta=d;
+      try{localStorage.setItem("baexhub_ugc_v3",JSON.stringify(d))}catch{}
+      render();setLive();return;
+    }catch{}
   }
-
-  function render() {
-    if (accounts.length === 0) {
-      tableBody.innerHTML =
-        '<tr><td colspan="3" class="empty">Belum ada data. Tambahkan account pertama kamu 👆</td></tr>';
-      totalCount.textContent = 0;
-      return;
-    }
-
-    tableBody.innerHTML = accounts.map((acc, i) => `
-      <tr>
-        <td class="name-cell">${escapeHtml(acc.name)}</td>
-        <td><span class="time-badge">${acc.time || '--:--'}</span></td>
-        <td><button class="btn-del" onclick="deleteAccount(${i})">Hapus</button></td>
-      </tr>
-    `).join('');
-
-    totalCount.textContent = accounts.length;
-  }
-
-  function addAccount() {
-    const name = nameInput.value.trim();
-    const time = timeInput.value;
-
-    if (!name) {
-      alert('Nama account tidak boleh kosong!');
-      nameInput.focus();
-      return;
-    }
-
-    accounts.push({ name, time: time || '' });
-    save();
-    render();
-
-    nameInput.value = '';
-    timeInput.value = '';
-    nameInput.focus();
-  }
-
-  function deleteAccount(index) {
-    if (confirm('Hapus account "' + accounts[index].name + '"?')) {
-      accounts.splice(index, 1);
-      save();
-      render();
-    }
-  }
-
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
-
-  // Enter untuk submit
-  nameInput.addEventListener('keypress', e => { if (e.key === 'Enter') addAccount(); });
-  timeInput.addEventListener('keypress', e => { if (e.key === 'Enter') addAccount(); });
-
-  // Jam berjalan
-  function updateClock() {
-    const now = new Date();
-    document.getElementById('clock').textContent =
-      now.toLocaleTimeString('id-ID', { hour12: false });
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
-
-  render();
-</script>
-
-</body>
-</html>
+  try{
+    const c=JSON.parse(localStorage.getItem("baexhub_ugc_v3")||"null");
+    if(c&&Array.isArray(c.items)){items=c.items;meta=c;render();setLive("cache");return}
+  }catch{}
+  render();setLive("error");
+}
+function render(){
+  const q=$("q").value.toLowerCase(),sort=$("sort").value,size=+$("pageSize").value;
+  const up=items.filter(x=>x.status==="upcoming"),rel=items.filter(x=>x.status!=="upcoming");
+  $("cntUp").textContent=up.length;$("cntRel").textContent=rel.length;$("cntFree").textContent=rel.length;
+  $("tAll").textContent=`Semua (${items.length})`;$("tUp").textContent=`Belum hadir (${up.length})`;$("tRel").textContent=`Sudah hadir (${rel.length})`;
+  $("updated").textContent=meta.updated?ago(meta.updated):"—";
+  if(meta.notes)$("note").innerHTML="⚠ "+esc(meta.notes);
+  let list=items.filter(x=>(tab==="all"||(tab==="upcoming"&&x.status==="upcoming")||(tab==="released"&&x.status!=="upcoming"))&&[x.name,x.creator].join(" ").toLowerCase().includes(q));
+  list.sort((a,b)=>{
+    if(sort==="name")return String(a.name).localeCompare(String(b.name));
+    if(a.status!==b.status)return a.status==="upcoming"?-1:1;
+    return a.status==="upcoming"?String(a.releaseDate||"9999").localeCompare(String(b.releaseDate||"9999")):String(b.releaseDate||"").localeCompare(String(a.releaseDate||""));
+  });
+  const pages=Math.max(1,Math.ceil(list.length/size));page=Math.min(page,pages);
+  const shown=list.slice((page-1)*size,page*size);
+  $("cards").innerHTML=shown.length?shown.map(x=>{
+    const up=x.status==="upcoming";
+    const img=x.image?`<img class="thumb" src="${safeUrl(x.image,"")}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=emoji>🎁</span>'">`:`<span class="emoji">${esc(x.emoji||"🎁")}</span>`;
+    return `<article class="card"><div class="visual">${img}<span class="pill ${up?"":"free"}">${up?"BELUM HADIR":"SUDAH HADIR"}</span>${x.verified?'<span class="pill verified">✓ VERIFIED</span>':""}</div><div class="body"><h3>${esc(x.name||"Untitled UGC")}</h3><div class="muted">oleh ${esc(x.creator||"kreator tidak diketahui")}</div><div class="details"><div>◷ <b>${esc(x.releaseDate||"Belum ada jadwal")}</b> · ${up?countdown(x.releaseDate,x.status):"terdeteksi"}</div><div>Harga: <b>${esc(x.price||"0 Robux")}</b></div><div>Tipe kreator: ${esc(x.creatorType||"—")}</div></div><div class="actions"><a class="btn primary" href="${safeUrl(x.itemUrl,"https://www.roblox.com/catalog")}" target="_blank" rel="noopener">Item ↗</a><a class="btn" href="${safeUrl(x.creatorUrl,"https://www.roblox.com")}" target="_blank" rel="noopener">Kreator ↗</a></div></div></article>`;
+  }).join(""):`<div class="empty">${meta.updated?"Tidak ada item yang cocok dengan filter ini.":"Belum ada data. Jalankan workflow “Update UGC data” di tab Actions repo GitHub-mu."}</div>`;
+  $("pageInfo").textContent=`Halaman ${page} dari ${pages} • ${list.length} hasil`;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
+}
+function changed(){page=1;render()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(z=>z.classList.remove("active"));b.classList.add("active");tab=b.dataset.tab;changed()});
+$("q").addEventListener("input",changed);["sort","pageSize"].forEach(id=>$(id).addEventListener("change",changed));
+$("prev").onclick=()=>{page--;render();window.scrollTo({top:430,behavior:"smooth"})};
+$("next").onclick=()=>{page++;render();window.scrollTo({top:430,behavior:"smooth"})};
+$("refresh").onclick=load;
+load();setInterval(load,300000);
+</script></body></html>
