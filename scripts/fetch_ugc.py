@@ -9,6 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,17 +17,25 @@ OUT = os.path.join(ROOT, "ugc.json")
 
 CATALOG = "https://catalog.roblox.com/v1/search/items/details"
 THUMBS = "https://thumbnails.roblox.com/v1/assets"
+THUMB3D = "https://thumbnails.roblox.com/v1/assets-thumbnail-3d"
 UA = {"User-Agent": "Mozilla/5.0 (BaexHub UGC Finder)", "Accept": "application/json"}
 
 # Category Roblox: 11 = Accessories, 3 = Clothing (4 ditolak Roblox dengan HTTP 400). Bisa diubah lewat env CATEGORIES
 CATEGORIES = [int(c) for c in os.environ.get("CATEGORIES", "11,3").split(",") if c.strip()]
 PAGES_PER_CATEGORY = int(os.environ.get("PAGES", "4"))
 MAX_RELEASED = 300
-PAGE_DELAY = 4  # detik jeda antar halaman, Roblox cepat membalas 429
+PAGE_DELAY = 4            # jeda antar halaman katalog (Roblox cepat membalas 429)
+MODEL_BUDGET = int(os.environ.get("MODEL_BUDGET", "20"))  # maksimal item yang dicari model 3D-nya per jalan
+MODEL_MAX_TRY = 3
 KEEP_UPCOMING_DAYS = 60
+NO_3D_TYPES = {2, 11, 12}  # t-shirt, shirt, pants: tidak punya model 3D
 
 NOTES = ("Bagian belum hadir hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual. "
          "Hadiah event dalam game yang belum diumumkan tidak punya data publik, jadi jumlahnya bisa kecil atau nol.")
+
+
+class RateLimited(Exception):
+    pass
 
 
 def log(*a):
@@ -59,6 +68,19 @@ def get(url, params=None, retries=4):
             last = e
             time.sleep(3)
     raise RuntimeError(f"gagal ambil {url}: {last}")
+
+
+def get_once(url, params=None):
+    """Satu kali coba, untuk tahap 3D. 429 langsung dilaporkan supaya jalan berikutnya yang lanjut."""
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise RateLimited()
+        raise
 
 
 def fetch_category(cat):
@@ -110,20 +132,71 @@ def is_free_ugc(d):
     return d.get("price") == 0 or d.get("priceStatus") == "Free"
 
 
-def thumbnails(ids):
+def dump_fields(rows):
+    """Opsi 1: cetak struktur data asli ke log supaya kelihatan ada/tidaknya field jadwal rilis."""
+    if not rows:
+        return
+    log("FIELDS:", sorted(rows[0].keys()))
+    log("SAMPLE:", json.dumps(rows[0], ensure_ascii=False)[:1200])
+    log("priceStatus:", dict(Counter(str(r.get("priceStatus")) for r in rows)))
+    log("itemStatus:", dict(Counter(json.dumps(r.get("itemStatus", [])) for r in rows)))
+    hits = sorted({k for r in rows for k in r
+                   if any(t in k.lower() for t in ("date", "time", "start", "release", "sale", "soon", "deadline"))})
+    log("FIELD BERBAU JADWAL:", hits)
+
+
+def thumbnails(ids, size):
     m = {}
     for i in range(0, len(ids), 50):
         chunk = ids[i:i + 50]
         try:
             d = get(THUMBS, {"assetIds": ",".join(map(str, chunk)), "returnPolicy": "PlaceHolder",
-                             "size": "150x150", "format": "Png"})
+                             "size": size, "format": "Png"})
             for t in d.get("data", []):
                 if t.get("state") == "Completed" and t.get("imageUrl"):
                     m[t["targetId"]] = t["imageUrl"]
         except Exception as e:
-            log("thumbnail gagal:", e)
+            log(f"thumbnail {size} gagal:", e)
         time.sleep(1)
     return m
+
+
+def add_models(final):
+    """Ambil manifest model 3D (obj + tekstur) bertahap, maksimal MODEL_BUDGET item per jalan."""
+    todo = [r for r in final if r.get("type") == "Asset" and "model" not in r
+            and r.get("modelTry", 0) < MODEL_MAX_TRY and r.get("at") not in NO_3D_TYPES]
+    done = 0
+    for r in todo:
+        if done >= MODEL_BUDGET:
+            break
+        done += 1
+        try:
+            d = get_once(THUMB3D, {"assetId": r["id"]})
+            st = d.get("state")
+            if st == "Completed" and d.get("imageUrl"):
+                m = get_once(d["imageUrl"])
+                r["model"] = {"obj": m["obj"], "tex": m.get("textures") or [],
+                              "cam": m.get("camera"), "aabb": m.get("aabb")}
+            elif st in ("Error", "Blocked", "NotAvailable"):
+                r["model"] = False
+            else:  # Pending dsb
+                r["modelTry"] = r.get("modelTry", 0) + 1
+        except RateLimited:
+            log("3D: kena 429, dilanjutkan di jalan berikutnya")
+            break
+        except Exception as e:
+            r["modelTry"] = r.get("modelTry", 0) + 1
+            log(f"3D {r['id']} gagal: {e}")
+        time.sleep(2)
+    log(f"3D: dicoba {done}, total punya model {sum(1 for r in final if r.get('model'))}")
+
+
+def revive(x):
+    x = dict(x)
+    t, _, i = x.get("key", "").partition(":")
+    x.setdefault("type", t or "Asset")
+    x.setdefault("id", int(i) if i.isdigit() else i)
+    return x
 
 
 def main():
@@ -152,25 +225,33 @@ def main():
         log("tidak ada data sama sekali, ugc.json lama dipertahankan")
         sys.exit(1)
 
+    dump_fields(list(raw.values()))
+
     recs = {}
     for key, d in raw.items():
         if not is_free_ugc(d):
             continue
         typ, iid = d.get("itemType", "Asset"), d["id"]
         start = future_start(d, now)
-        first = old.get(key, {}).get("firstSeen", now_iso)
+        prev = old.get(key, {})
+        first = prev.get("firstSeen", now_iso)
         cid, ctype = d.get("creatorTargetId"), d.get("creatorType", "User")
         item_url = f"https://www.roblox.com/{'bundles' if typ == 'Bundle' else 'catalog'}/{iid}"
         creator_url = (f"https://www.roblox.com/communities/{cid}" if ctype == "Group"
                        else f"https://www.roblox.com/users/{cid}/profile")
-        recs[key] = {
-            "key": key, "name": d.get("name") or "Untitled UGC",
+        rec = {
+            "key": key, "id": iid, "type": typ, "at": d.get("assetType"),
+            "name": d.get("name") or "Untitled UGC",
             "creator": d.get("creatorName") or "", "creatorType": "Grup" if ctype == "Group" else "Pengguna",
             "status": "upcoming" if start else "released", "price": "0 Robux",
             "releaseDate": start.date().isoformat() if start else first[:10],
-            "image": "", "emoji": "🎁", "itemUrl": item_url, "creatorUrl": creator_url,
-            "verified": bool(d.get("hasVerifiedBadge")), "firstSeen": first, "_type": typ, "_id": iid,
+            "emoji": "🎁", "itemUrl": item_url, "creatorUrl": creator_url,
+            "verified": bool(d.get("hasVerifiedBadge")), "firstSeen": first,
         }
+        for k in ("image", "imageHd", "model", "modelTry"):  # jangan ambil ulang yang sudah ada
+            if k in prev:
+                rec[k] = prev[k]
+        recs[key] = rec
 
     # upcoming lama yang belum muncul sebagai released: pertahankan sementara
     today = now.date().isoformat()
@@ -178,30 +259,34 @@ def main():
     for key, x in old.items():
         if key not in recs and x.get("status") == "upcoming" and x.get("firstSeen", "") >= cutoff \
                 and (x.get("releaseDate") or "9999") >= today:
-            recs[key] = {**x, "_type": x.get("_type", "Asset"), "_id": x.get("_id")}
+            recs[key] = revive(x)
 
     if partial:  # Roblox membatasi request: jangan buang item lama
         for key, x in old.items():
             if key not in recs and x.get("status") != "upcoming":
-                recs[key] = {**x, "_type": x.get("_type", "Asset"), "_id": x.get("_id")}
+                recs[key] = revive(x)
 
     released = sorted((r for r in recs.values() if r["status"] != "upcoming"),
                       key=lambda r: r["firstSeen"], reverse=True)[:MAX_RELEASED]
     upcoming = [r for r in recs.values() if r["status"] == "upcoming"]
     final = upcoming + released
 
-    ids = [r["_id"] for r in final if r["_type"] == "Asset" and r.get("_id") and not r.get("image")]
-    thumbs = thumbnails(ids) if ids else {}
-    for r in final:
-        if not r.get("image") and r.get("_id") in thumbs:
-            r["image"] = thumbs[r["_id"]]
-        r.pop("_type", None)
-        r.pop("_id", None)
+    assets = [r for r in final if r.get("type") == "Asset" and r.get("id")]
+    t150 = thumbnails([r["id"] for r in assets if not r.get("image")], "150x150")
+    t420 = thumbnails([r["id"] for r in assets if not r.get("imageHd")], "420x420")
+    for r in assets:
+        if not r.get("image") and r["id"] in t150:
+            r["image"] = t150[r["id"]]
+        if not r.get("imageHd") and r["id"] in t420:
+            r["imageHd"] = t420[r["id"]]
+
+    add_models(final)
 
     data = {
         "updated": now_iso,
         "source": "catalog.roblox.com",
-        "counts": {"upcoming": len(upcoming), "released": len(released), "free": len(released)},
+        "counts": {"upcoming": len(upcoming), "released": len(released), "free": len(released),
+                   "with3d": sum(1 for r in final if r.get("model"))},
         "notes": NOTES,
         "items": final,
     }
