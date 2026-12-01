@@ -22,13 +22,20 @@ UA = {"User-Agent": "Mozilla/5.0 (BaexHub UGC Finder)", "Accept": "application/j
 
 # Category Roblox: 11 = Accessories, 3 = Clothing (4 ditolak Roblox dengan HTTP 400). Bisa diubah lewat env CATEGORIES
 CATEGORIES = [int(c) for c in os.environ.get("CATEGORIES", "11,3").split(",") if c.strip()]
-PAGES_PER_CATEGORY = int(os.environ.get("PAGES", "4"))
-MAX_RELEASED = 300
+PAGES_PER_CATEGORY = int(os.environ.get("PAGES", "6"))  # halaman per kombinasi kategori x urutan
+MAX_RELEASED = 600
 PAGE_DELAY = 4            # jeda antar halaman katalog (Roblox cepat membalas 429)
 MODEL_BUDGET = int(os.environ.get("MODEL_BUDGET", "20"))  # maksimal item yang dicari model 3D-nya per jalan
 MODEL_MAX_TRY = 3
 KEEP_UPCOMING_DAYS = 60
 NO_3D_TYPES = {2, 11, 12}  # t-shirt, shirt, pants: tidak punya model 3D
+# SortType katalog: 3 = terbaru diperbarui, 2 = terlaris, 1 = terfavorit (urutan beda = jendela item beda, hasilnya digabung)
+SORTS = [int(x) for x in os.environ.get("SORTS", "3,2,1").split(",") if x.strip()]
+ECONOMY = "https://economy.roblox.com/v2/assets/{}/details"
+VERIFY_BUDGET = int(os.environ.get("VERIFY_BUDGET", "30"))  # item lama yang dicek ulang harganya per jalan
+CARRY_MAX_HOURS = 24   # item lama yang tidak terbukti gratis dalam 24 jam disembunyikan
+BUNDLE_MAX_DAYS = 3
+DEADLINE = time.time() + int(os.environ.get("MAX_SECONDS", "900"))  # batas waktu total satu jalan
 
 NOTES = ("Bagian belum hadir hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual. "
          "Hadiah event dalam game yang belum diumumkan tidak punya data publik, jadi jumlahnya bisa kecil atau nol.")
@@ -83,17 +90,20 @@ def get_once(url, params=None):
         raise
 
 
-def fetch_category(cat):
+def fetch_category(cat, sort):
     """Return (rows, lengkap). Kalau satu halaman gagal, halaman yang sudah didapat tetap dipakai."""
     out, cursor = [], None
     for n in range(PAGES_PER_CATEGORY):
-        p = {"Category": cat, "MaxPrice": 0, "SortType": 3, "Limit": 30}
+        if time.time() > DEADLINE:
+            log("batas waktu tercapai, berhenti mengambil katalog")
+            return out, False
+        p = {"Category": cat, "MaxPrice": 0, "SortType": sort, "Limit": 30}
         if cursor:
             p["Cursor"] = cursor
         try:
             d = get(CATALOG, p)
         except Exception as e:
-            log(f"category {cat} halaman {n + 1} gagal: {e}")
+            log(f"category {cat} sort {sort} halaman {n + 1} gagal: {e}")
             return out, False
         out += d.get("data", [])
         cursor = d.get("nextPageCursor")
@@ -191,6 +201,40 @@ def add_models(final):
     log(f"3D: dicoba {done}, total punya model {sum(1 for r in final if r.get('model'))}")
 
 
+def verify_carried(carried, now_iso):
+    """Cek ulang harga item lama (API ekonomi). Yang sudah tidak gratis dibuang."""
+    drop, checked = set(), 0
+    for x in carried:
+        if checked >= VERIFY_BUDGET or time.time() > DEADLINE:
+            break
+        checked += 1
+        try:
+            d = get_once(ECONOMY.format(x["id"]))
+            if bool(d.get("IsForSale")) and d.get("PriceInRobux") in (None, 0):
+                x["checkedAt"] = now_iso
+                x.pop("verifyFail", None)
+            else:
+                drop.add(x["key"])
+        except RateLimited:
+            log("cek harga: kena 429, dilanjutkan di jalan berikutnya")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                drop.add(x["key"])
+            else:
+                x["verifyFail"] = x.get("verifyFail", 0) + 1
+                if x["verifyFail"] >= 3:
+                    drop.add(x["key"])
+        except Exception as e:
+            log(f"cek harga {x['id']} gagal: {e}")
+            x["verifyFail"] = x.get("verifyFail", 0) + 1
+            if x["verifyFail"] >= 3:
+                drop.add(x["key"])
+        time.sleep(1.5)
+    log(f"cek harga: {checked} dicek, {len(drop)} dibuang (tidak gratis / hilang)")
+    return [x for x in carried if x["key"] not in drop]
+
+
 def revive(x):
     x = dict(x)
     t, _, i = x.get("key", "").partition(":")
@@ -206,20 +250,28 @@ def main():
     old = {}
     if os.path.exists(OUT):
         try:
-            for x in json.load(open(OUT, encoding="utf-8")).get("items", []):
+            prev_data = json.load(open(OUT, encoding="utf-8"))
+            for x in prev_data.get("items", []):
+                x.setdefault("checkedAt", prev_data.get("updated") or x.get("firstSeen", ""))
+                x.setdefault("lastSeen", x["checkedAt"])
                 old[x["key"]] = x
         except Exception as e:
             log("ugc.json lama tidak terbaca:", e)
 
     raw, partial = {}, False
     for cat in CATEGORIES:
-        rows, ok = fetch_category(cat)
-        partial = partial or not ok
-        log(f"category {cat}: {len(rows)} item" + ("" if ok else " (parsial)"))
-        for d in rows:
-            if d.get("id") is not None:
-                raw[f"{d.get('itemType', 'Asset')}:{d['id']}"] = d
-        time.sleep(PAGE_DELAY)
+        for sort in SORTS:
+            if time.time() > DEADLINE:
+                partial = True
+                break
+            rows, ok = fetch_category(cat, sort)
+            partial = partial or not ok
+            log(f"category {cat} sort {sort}: {len(rows)} item" + ("" if ok else " (parsial)"))
+            for d in rows:
+                if d.get("id") is not None:
+                    raw.setdefault(f"{d.get('itemType', 'Asset')}:{d['id']}", d)
+            time.sleep(PAGE_DELAY)
+    log(f"total unik dari katalog: {len(raw)}")
 
     if not raw:
         log("tidak ada data sama sekali, ugc.json lama dipertahankan")
@@ -247,6 +299,7 @@ def main():
             "releaseDate": start.date().isoformat() if start else first[:10],
             "emoji": "🎁", "itemUrl": item_url, "creatorUrl": creator_url,
             "verified": bool(d.get("hasVerifiedBadge")), "firstSeen": first,
+            "lastSeen": now_iso, "checkedAt": now_iso,
         }
         for k in ("image", "imageHd", "model", "modelTry"):  # jangan ambil ulang yang sudah ada
             if k in prev:
@@ -261,10 +314,23 @@ def main():
                 and (x.get("releaseDate") or "9999") >= today:
             recs[key] = revive(x)
 
-    if partial:  # Roblox membatasi request: jangan buang item lama
-        for key, x in old.items():
-            if key not in recs and x.get("status") != "upcoming":
-                recs[key] = revive(x)
+    # akumulasi: item lama yang tidak terlihat kali ini tetap disimpan, tapi harganya dicek ulang bertahap
+    cut_carry = (now - timedelta(hours=CARRY_MAX_HOURS)).isoformat()
+    cut_bundle = (now - timedelta(days=BUNDLE_MAX_DAYS)).isoformat()
+    carried = []
+    for key, x in old.items():
+        if key in recs or x.get("status") == "upcoming":
+            continue
+        x = revive(x)
+        if x["type"] == "Bundle":
+            if x.get("lastSeen", "") >= cut_bundle:
+                recs[key] = x
+        elif x.get("checkedAt", "") >= cut_carry:
+            carried.append(x)
+    carried.sort(key=lambda r: r.get("checkedAt", ""))
+    carried = verify_carried(carried, now_iso)
+    for x in carried:
+        recs[x["key"]] = x
 
     released = sorted((r for r in recs.values() if r["status"] != "upcoming"),
                       key=lambda r: r["firstSeen"], reverse=True)[:MAX_RELEASED]
@@ -286,16 +352,17 @@ def main():
         "updated": now_iso,
         "source": "catalog.roblox.com",
         "counts": {"upcoming": len(upcoming), "released": len(released), "free": len(released),
-                   "with3d": sum(1 for r in final if r.get("model"))},
+                   "with3d": sum(1 for r in final if r.get("model")), "carried": len(carried)},
         "notes": NOTES,
         "items": final,
     }
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, OUT)
     log(f"selesai: {len(upcoming)} belum hadir, {len(released)} sudah hadir")
 
 
 if __name__ == "__main__":
     main()
+           
