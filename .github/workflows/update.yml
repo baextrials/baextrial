@@ -1,0 +1,30 @@
+name: Update UGC data
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ugc-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambil data UGC dari Roblox
+        run: python scripts/fetch_ugc.py
+      - name: Commit ugc.json
+        run: |
+          git config user.name "baexhub-bot"
+          git config user.email "baexhub-bot@users.noreply.github.com"
+          git add ugc.json
+          git diff --cached --quiet || (git commit -m "update ugc data" && git push)
