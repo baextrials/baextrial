@@ -16,7 +16,16 @@ header{display:flex;align-items:center;justify-content:space-between;border-bott
 </style></head>
 <style>
 .live.warn{border-color:#5b4828;color:var(--amber)}.live.err{border-color:#5b2330;color:#ff7185}
-.visual{overflow:hidden}.thumb{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}.stat b.sm{font-size:17px;padding-top:6px}.refresh{display:flex;justify-content:flex-end;margin:6px 0 0}
+.visual{overflow:hidden}.thumb{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}.visual{cursor:pointer}.pill.p3d{top:auto;bottom:10px;background:#1b2a4d;color:#9cc3ff}.pill.zh{top:auto;bottom:10px;left:auto;right:11px;background:#1c2433;color:#aab6c8}
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(6,8,13,.97);display:flex;flex-direction:column}#viewer[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.vtitle{flex:1;font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtabs{display:flex;gap:6px}.vtabs button,.vx{cursor:pointer;border:1px solid var(--line);background:#151c2a;color:#aeb9ca;border-radius:9px;padding:8px 12px;font-weight:800;font-size:12px}.vtabs button.on{background:#3a1522;border-color:#a52d49;color:#fff}
+.vstage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.vstage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform-origin:center}
+#vTilt{position:absolute;inset:0;display:none}#vCanvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none}
+.vmsg{position:absolute;left:12px;right:12px;bottom:12px;background:#211b12;border:1px solid #5b4828;color:#eacb91;border-radius:11px;padding:9px 12px;font-size:11px;display:none;text-align:center;z-index:2}
+.vfoot{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}.vhint{font-size:10px;color:var(--muted);text-align:center;padding:0 14px 8px}
+.stat b.sm{font-size:17px;padding-top:6px}.refresh{display:flex;justify-content:flex-end;margin:6px 0 0}
 </style>
 <body><div class="wrap">
 <header><div class="brand"><div class="logo">B</div><div>BAEXHUB<small>UGC INTELLIGENCE / V3 LIVE</small></div></div><div class="live" id="live">● MEMUAT…</div></header>
@@ -34,6 +43,12 @@ header{display:flex;align-items:center;justify-content:space-between;border-bott
 <div class="pager"><button class="smallbtn" id="prev">← Sebelumnya</button><span id="pageInfo">Halaman 1 dari 1</span><button class="smallbtn" id="next">Berikutnya →</button></div>
 <div class="refresh"><button class="smallbtn" id="refresh">↻ Muat ulang data</button></div>
 <footer><span>BAEXHUB © 2026 • UGC Finder V3 Live</span><span>Sumber: katalog Roblox via GitHub Actions • auto-refresh 5 menit</span></footer>
+</div>
+<div id="viewer" hidden>
+<div class="vbar"><div class="vtitle" id="vTitle"></div><div class="vtabs"><button id="vZoom" class="on">Zoom</button><button id="v3d">3D</button></div><button class="vx" id="vClose">✕</button></div>
+<div class="vstage" id="vStage"><img id="vImg" alt="" draggable="false"><div id="vTilt"><img id="vTiltImg" alt="" draggable="false"></div><canvas id="vCanvas"></canvas><div class="vmsg" id="vMsg"></div></div>
+<div class="vhint" id="vHint"></div>
+<div class="vfoot"><a class="btn primary" id="vItem" target="_blank" rel="noopener">Item ↗</a><a class="btn" id="vCreator" target="_blank" rel="noopener">Kreator ↗</a></div>
 </div>
 <script>
 const CFG={repo:"USERNAME/REPO",branch:"main"}; // hanya perlu diisi jika halaman TIDAK di github.io
@@ -96,8 +111,8 @@ function render(){
   $("cards").innerHTML=shown.length?shown.map(x=>{
     const up=x.status==="upcoming";
     const img=x.image?`<img class="thumb" src="${safeUrl(x.image,"")}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=emoji>🎁</span>'">`:`<span class="emoji">${esc(x.emoji||"🎁")}</span>`;
-    return `<article class="card"><div class="visual">${img}<span class="pill ${up?"":"free"}">${up?"BELUM HADIR":"SUDAH HADIR"}</span>${x.verified?'<span class="pill verified">✓ VERIFIED</span>':""}</div><div class="body"><h3>${esc(x.name||"Untitled UGC")}</h3><div class="muted">oleh ${esc(x.creator||"kreator tidak diketahui")}</div><div class="details"><div>◷ <b>${esc(x.releaseDate||"Belum ada jadwal")}</b> · ${up?countdown(x.releaseDate,x.status):"terdeteksi"}</div><div>Harga: <b>${esc(x.price||"0 Robux")}</b></div><div>Tipe kreator: ${esc(x.creatorType||"—")}</div></div><div class="actions"><a class="btn primary" href="${safeUrl(x.itemUrl,"https://www.roblox.com/catalog")}" target="_blank" rel="noopener">Item ↗</a><a class="btn" href="${safeUrl(x.creatorUrl,"https://www.roblox.com")}" target="_blank" rel="noopener">Kreator ↗</a></div></div></article>`;
-  }).join(""):`<div class="empty">${meta.updated?"Tidak ada item yang cocok dengan filter ini.":"Belum ada data. Jalankan workflow “Update UGC data” di tab Actions repo GitHub-mu."}</div>`;
+    return `<article class="card"><div class="visual" data-key="${esc(x.key)}">${img}<span class="pill ${up?"":"free"}">${up?"BELUM HADIR":"SUDAH HADIR"}</span>${x.verified?'<span class="pill verified">✓ VERIFIED</span>':""}${x.model?'<span class="pill p3d">3D</span>':""}<span class="pill zh">⤢ ZOOM</span></div><div class="body"><h3>${esc(x.name||"Untitled UGC")}</h3><div class="muted">oleh ${esc(x.creator||"kreator tidak diketahui")}</div><div class="details"><div>◷ <b>${esc(x.releaseDate||"Belum ada jadwal")}</b> · ${up?countdown(x.releaseDate,x.status):"terdeteksi"}</div><div>Harga: <b>${esc(x.price||"0 Robux")}</b></div><div>Tipe kreator: ${esc(x.creatorType||"—")}</div></div><div class="actions"><a class="btn primary" href="${safeUrl(x.itemUrl,"https://www.roblox.com/catalog")}" target="_blank" rel="noopener">Item ↗</a><a class="btn" href="${safeUrl(x.creatorUrl,"https://www.roblox.com")}" target="_blank" rel="noopener">Kreator ↗</a></div></div></article>`;
+  }).join(""):`<div class="empty">${!meta.updated?"Belum ada data. Jalankan workflow “Update UGC data” di tab Actions repo GitHub-mu.":(tab==="upcoming"&&!q?"Belum ada item yang terdeteksi sebagai belum hadir. Sejauh ini katalog Roblox tidak memberi tanda jadwal rilis untuk item gratis, jadi tab ini terisi otomatis hanya jika tandanya muncul.":"Tidak ada item yang cocok dengan filter ini.")}</div>`;
   $("pageInfo").textContent=`Halaman ${page} dari ${pages} • ${list.length} hasil`;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
 }
 function changed(){page=1;render()}
@@ -106,5 +121,74 @@ $("q").addEventListener("input",changed);["sort","pageSize"].forEach(id=>$(id).a
 $("prev").onclick=()=>{page--;render();window.scrollTo({top:430,behavior:"smooth"})};
 $("next").onclick=()=>{page++;render();window.scrollTo({top:430,behavior:"smooth"})};
 $("refresh").onclick=load;
+
+/* ===== Viewer: zoom, putar 2.5D, 3D asli (three.js) ===== */
+const rbx=h=>{let i=31;for(const c of h)i^=c.charCodeAt(0);return `https://t${i%8}.rbxcdn.com/${h}`};
+const V=$("viewer"),stage=$("vStage"),vImg=$("vImg"),vTilt=$("vTilt"),vTiltImg=$("vTiltImg"),vCanvas=$("vCanvas"),vMsg=$("vMsg");
+let cur=null,mode="zoom",viewTok=0,three=null,threeReady=null;
+const Z={s:1,x:0,y:0,d0:0,s0:1},T={rx:-8,ry:20,auto:true,raf:0},P=new Map();
+const msg=t=>{vMsg.textContent=t||"";vMsg.style.display=t?"block":"none"};
+const applyZ=()=>{if(Z.s<=1){Z.x=0;Z.y=0}vImg.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
+const applyT=()=>{vTiltImg.style.transform=`perspective(900px) rotateX(${T.rx}deg) rotateY(${T.ry}deg)`};
+const pd=()=>{const a=[...P.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1};
+function setSrc(el,x){const hd=safeUrl(x.imageHd||x.image,"");if(!hd){el.removeAttribute("src");msg("Gambar belum tersedia.");return}el.onerror=()=>{const f=safeUrl(x.image,"");if(f&&el.src!==f)el.src=f};el.src=hd}
+function openViewer(x){cur=x;V.hidden=false;document.body.style.overflow="hidden";$("vTitle").textContent=x.name||"UGC";$("vItem").href=safeUrl(x.itemUrl,"https://www.roblox.com/catalog");$("vCreator").href=safeUrl(x.creatorUrl,"https://www.roblox.com");setMode("zoom")}
+function closeViewer(){V.hidden=true;document.body.style.overflow="";viewTok++;stop3d();stopSway();cur=null}
+function setMode(m){
+  viewTok++;mode=m;stop3d();stopSway();msg("");P.clear();
+  $("vZoom").classList.toggle("on",m==="zoom");$("v3d").classList.toggle("on",m!=="zoom");
+  vImg.style.display=m==="zoom"?"block":"none";vTilt.style.display=m==="tilt"?"block":"none";vCanvas.style.display=m==="three"?"block":"none";
+  $("vHint").textContent=m==="zoom"?"Cubit atau scroll untuk zoom • seret untuk geser • ketuk dua kali untuk perbesar":m==="tilt"?"Seret untuk memutar (mode 2.5D dari gambar)":"Seret untuk memutar • cubit untuk zoom";
+  if(m==="zoom"){Z.s=1;Z.x=0;Z.y=0;applyZ();setSrc(vImg,cur)}
+  else if(m==="tilt"){T.rx=-8;T.ry=20;T.auto=true;applyT();setSrc(vTiltImg,cur);startSway()}
+  else start3d(cur,viewTok);
+}
+function startSway(){let t0=performance.now();const f=t=>{if(mode!=="tilt")return;if(T.auto){T.ry=20*Math.sin((t-t0)/900);applyT()}T.raf=requestAnimationFrame(f)};T.raf=requestAnimationFrame(f)}
+function stopSway(){cancelAnimationFrame(T.raf)}
+function stop3d(){if(three)cancelAnimationFrame(three.raf)}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("script gagal: "+src));document.head.appendChild(s)})}
+function ensureThree(){return threeReady||(threeReady=(async()=>{const b="https://cdn.jsdelivr.net/npm/three@0.128.0/";await loadScript(b+"build/three.min.js");await loadScript(b+"examples/js/controls/OrbitControls.js");await loadScript(b+"examples/js/loaders/OBJLoader.js")})().catch(e=>{threeReady=null;throw e}))}
+function ensureRenderer(){
+  if(three)return;
+  three={r:new THREE.WebGLRenderer({canvas:vCanvas,alpha:true,antialias:true}),s:new THREE.Scene(),c:new THREE.PerspectiveCamera(40,1,.01,2000),raf:0,obj:null};
+  three.r.setPixelRatio(Math.min(devicePixelRatio||1,2));three.r.outputEncoding=THREE.sRGBEncoding;
+  three.s.add(new THREE.AmbientLight(0xffffff,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(1,2,3);three.s.add(dl);
+  three.ctl=new THREE.OrbitControls(three.c,vCanvas);three.ctl.enableDamping=true;three.ctl.autoRotateSpeed=3;three.ctl.addEventListener("start",()=>{three.ctl.autoRotate=false});
+}
+function resize3d(){if(!three)return;const w=stage.clientWidth,h=stage.clientHeight||1;three.r.setSize(w,h,false);three.c.aspect=w/h;three.c.updateProjectionMatrix()}
+function loop3d(tok){if(tok!==viewTok||mode!=="three")return;three.ctl.update();three.r.render(three.s,three.c);three.raf=requestAnimationFrame(()=>loop3d(tok))}
+async function start3d(x,tok){
+  msg("Memuat 3D…");
+  try{
+    await ensureThree();if(tok!==viewTok)return;ensureRenderer();
+    const m=x.model,res=await fetch(rbx(m.obj));if(!res.ok)throw Error("obj HTTP "+res.status);
+    const text=await res.text();if(tok!==viewTok)return;
+    const obj=new THREE.OBJLoader().parse(text);
+    let tex=null;if(m.tex&&m.tex[0])tex=await new Promise(ok=>new THREE.TextureLoader().setCrossOrigin("anonymous").load(rbx(m.tex[0]),ok,undefined,()=>ok(null)));
+    if(tok!==viewTok)return;if(tex)tex.encoding=THREE.sRGBEncoding;
+    const mat=new THREE.MeshStandardMaterial({map:tex,color:tex?0xffffff:0xbfc7d5,transparent:true,alphaTest:.05,side:THREE.DoubleSide,roughness:.55,metalness:.15});
+    obj.traverse(o=>{if(o.isMesh)o.material=mat});
+    if(three.obj)three.s.remove(three.obj);three.obj=obj;three.s.add(obj);
+    const box=new THREE.Box3().setFromObject(obj),ctr=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length()||1,cp=m.cam&&m.cam.position;
+    three.c.fov=(m.cam&&m.cam.fov)||40;
+    if(cp&&isFinite(cp.x)&&isFinite(cp.y)&&isFinite(cp.z))three.c.position.set(cp.x,cp.y,cp.z);else three.c.position.set(ctr.x,ctr.y,ctr.z+size*1.2);
+    three.c.near=size/100;three.c.far=size*50;three.ctl.target.copy(ctr);three.ctl.autoRotate=true;three.ctl.update();
+    resize3d();msg(tex?"":"Tekstur tidak bisa dimuat, ditampilkan polos.");loop3d(tok);
+  }catch(err){console.warn("3D gagal",err);if(tok===viewTok){setMode("tilt");msg("3D dari Roblox tidak bisa dimuat (kemungkinan diblokir browser). Memakai mode putar 2.5D.")}}
+}
+$("vClose").onclick=closeViewer;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!V.hidden)closeViewer()});
+$("vZoom").onclick=()=>cur&&setMode("zoom");
+$("v3d").onclick=()=>{if(!cur)return;if(cur.model)setMode("three");else{setMode("tilt");msg("Model 3D belum tersedia untuk item ini (terisi bertahap atau memang tidak ada). Memakai mode putar 2.5D.")}};
+window.addEventListener("resize",resize3d);
+$("cards").addEventListener("click",e=>{const v=e.target.closest(".visual");if(!v)return;const x=items.find(i=>i.key===v.dataset.key);if(x)openViewer(x)});
+stage.addEventListener("pointerdown",e=>{if(mode==="three")return;stage.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){Z.d0=pd();Z.s0=Z.s}T.auto=false});
+stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p)return;
+  if(mode==="zoom"){if(P.size===1){Z.x+=e.clientX-p.x;Z.y+=e.clientY-p.y}else if(P.size===2){P.set(e.pointerId,{x:e.clientX,y:e.clientY});Z.s=Math.min(8,Math.max(1,Z.s0*pd()/Z.d0))}applyZ()}
+  else if(mode==="tilt"&&P.size===1){T.ry+=(e.clientX-p.x)*.6;T.rx=Math.max(-60,Math.min(60,T.rx-(e.clientY-p.y)*.6));applyT()}
+  P.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+["pointerup","pointercancel"].forEach(t=>stage.addEventListener(t,e=>{P.delete(e.pointerId)}));
+stage.addEventListener("wheel",e=>{if(mode!=="zoom")return;e.preventDefault();Z.s=Math.min(8,Math.max(1,Z.s*(e.deltaY<0?1.15:1/1.15)));applyZ()},{passive:false});
+stage.addEventListener("dblclick",()=>{if(mode!=="zoom")return;Z.s=Z.s>1?1:3;Z.x=0;Z.y=0;applyZ()});
+
 load();setInterval(load,300000);
 </script></body></html>
