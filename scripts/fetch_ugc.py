@@ -18,10 +18,11 @@ CATALOG = "https://catalog.roblox.com/v1/search/items/details"
 THUMBS = "https://thumbnails.roblox.com/v1/assets"
 UA = {"User-Agent": "Mozilla/5.0 (BaexHub UGC Finder)", "Accept": "application/json"}
 
-# Category Roblox: 11 = Accessories, 3 = Clothing, 4 = Body Parts (bisa diubah lewat env CATEGORIES)
-CATEGORIES = [int(c) for c in os.environ.get("CATEGORIES", "11,3,4").split(",") if c.strip()]
-PAGES_PER_CATEGORY = int(os.environ.get("PAGES", "5"))
+# Category Roblox: 11 = Accessories, 3 = Clothing (4 ditolak Roblox dengan HTTP 400). Bisa diubah lewat env CATEGORIES
+CATEGORIES = [int(c) for c in os.environ.get("CATEGORIES", "11,3").split(",") if c.strip()]
+PAGES_PER_CATEGORY = int(os.environ.get("PAGES", "4"))
 MAX_RELEASED = 300
+PAGE_DELAY = 4  # detik jeda antar halaman, Roblox cepat membalas 429
 KEEP_UPCOMING_DAYS = 60
 
 NOTES = ("Bagian belum hadir hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual. "
@@ -44,7 +45,11 @@ def get(url, params=None, retries=4):
         except urllib.error.HTTPError as e:
             last = e
             if e.code == 429:
-                time.sleep(6 * (i + 1))
+                try:
+                    wait = int(e.headers.get("Retry-After") or 0)
+                except ValueError:
+                    wait = 0
+                time.sleep(min(wait or 10 * (i + 1), 45))
                 continue
             if e.code >= 500:
                 time.sleep(3)
@@ -57,18 +62,23 @@ def get(url, params=None, retries=4):
 
 
 def fetch_category(cat):
+    """Return (rows, lengkap). Kalau satu halaman gagal, halaman yang sudah didapat tetap dipakai."""
     out, cursor = [], None
-    for _ in range(PAGES_PER_CATEGORY):
+    for n in range(PAGES_PER_CATEGORY):
         p = {"Category": cat, "MaxPrice": 0, "SortType": 3, "Limit": 30}
         if cursor:
             p["Cursor"] = cursor
-        d = get(CATALOG, p)
+        try:
+            d = get(CATALOG, p)
+        except Exception as e:
+            log(f"category {cat} halaman {n + 1} gagal: {e}")
+            return out, False
         out += d.get("data", [])
         cursor = d.get("nextPageCursor")
         if not cursor:
             break
-        time.sleep(1.2)
-    return out
+        time.sleep(PAGE_DELAY)
+    return out, True
 
 
 def parse_iso(v):
@@ -128,20 +138,18 @@ def main():
         except Exception as e:
             log("ugc.json lama tidak terbaca:", e)
 
-    raw, errors = {}, 0
+    raw, partial = {}, False
     for cat in CATEGORIES:
-        try:
-            rows = fetch_category(cat)
-            log(f"category {cat}: {len(rows)} item")
-            for d in rows:
-                if d.get("id") is not None:
-                    raw[f"{d.get('itemType', 'Asset')}:{d['id']}"] = d
-        except Exception as e:
-            errors += 1
-            log(f"category {cat} gagal:", e)
+        rows, ok = fetch_category(cat)
+        partial = partial or not ok
+        log(f"category {cat}: {len(rows)} item" + ("" if ok else " (parsial)"))
+        for d in rows:
+            if d.get("id") is not None:
+                raw[f"{d.get('itemType', 'Asset')}:{d['id']}"] = d
+        time.sleep(PAGE_DELAY)
 
-    if errors == len(CATEGORIES):
-        log("semua kategori gagal, ugc.json lama dipertahankan")
+    if not raw:
+        log("tidak ada data sama sekali, ugc.json lama dipertahankan")
         sys.exit(1)
 
     recs = {}
@@ -172,6 +180,11 @@ def main():
                 and (x.get("releaseDate") or "9999") >= today:
             recs[key] = {**x, "_type": x.get("_type", "Asset"), "_id": x.get("_id")}
 
+    if partial:  # Roblox membatasi request: jangan buang item lama
+        for key, x in old.items():
+            if key not in recs and x.get("status") != "upcoming":
+                recs[key] = {**x, "_type": x.get("_type", "Asset"), "_id": x.get("_id")}
+
     released = sorted((r for r in recs.values() if r["status"] != "upcoming"),
                       key=lambda r: r["firstSeen"], reverse=True)[:MAX_RELEASED]
     upcoming = [r for r in recs.values() if r["status"] == "upcoming"]
@@ -201,4 +214,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-          
