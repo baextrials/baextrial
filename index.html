@@ -1,64 +1,98 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b12">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f6f4">
 <title>BaexHub UGC Finder V3 Live</title>
 <style>
-:root{--bg:#080a10;--panel:#111622;--line:#283244;--txt:#f4f6fb;--muted:#91a0b5;--red:#ff3855;--green:#52e0a5;--amber:#ffc56a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#451321 0,transparent 34%),radial-gradient(ellipse at 0 25%,#18203a 0,transparent 38%),var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}.wrap{max-width:1240px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0 20px;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.13em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff667a,#a50029);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #ff334f44}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.25em}.live{font-size:10px;border:1px solid #315a4d;color:var(--green);padding:7px 10px;border-radius:30px;font-weight:900;letter-spacing:.1em}
-.hero{padding:38px 0 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center}.eyebrow{font-size:10px;letter-spacing:.23em;color:#ff7185;font-weight:950;text-transform:uppercase}h1{font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.06em;margin:12px 0}h1 span{color:var(--red)}p{color:var(--muted)}.hero p{max-width:650px;margin:0}.heroBox{min-height:150px;border:1px solid #552638;border-radius:20px;background:linear-gradient(135deg,#32121e,#121a2a);display:grid;place-items:center;position:relative;overflow:hidden}.heroBox:before,.heroBox:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ff526a55;border-radius:50%}.heroBox:after{width:270px;height:270px}.core{z-index:1;width:82px;height:82px;border-radius:25px;background:linear-gradient(145deg,#ff657c,#970020);display:grid;place-items:center;font-size:36px;transform:rotate(-9deg);box-shadow:0 0 60px #ff334f66}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:8px 0 20px}.stat,.panel,.card{background:linear-gradient(145deg,#151b28,#0f131d);border:1px solid var(--line);border-radius:15px}.stat{padding:14px}.stat b{font-size:25px;display:block}.stat span{color:var(--muted);font-size:11px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 12px}.search{flex:1;min-width:200px}.search input,select,.field{width:100%;background:#111826;border:1px solid var(--line);color:var(--txt);padding:11px 12px;border-radius:10px;outline:none}.search input:focus,select:focus,.field:focus{border-color:var(--red)}select{width:auto;min-width:135px}.tabs{display:flex;gap:7px;overflow:auto;margin:10px 0}.tab,.btn,.smallbtn{cursor:pointer;border:1px solid var(--line);background:#151c2a;color:#aeb9ca;border-radius:9px;padding:9px 13px;font-weight:800;font-size:12px;white-space:nowrap}.tab.active{background:#3a1522;border-color:#a52d49;color:white}.notice{padding:12px 14px;background:#211b12;border:1px solid #5b4828;color:#eacb91;border-radius:11px;font-size:11px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{overflow:hidden}.visual{height:145px;background:radial-gradient(circle at 50% 40%,#452130,#171c29 70%);display:grid;place-items:center;position:relative}.emoji{font-size:57px;filter:drop-shadow(0 10px 18px #0009)}.thumb{width:100%;height:100%;object-fit:cover}.pill{position:absolute;top:11px;left:11px;font-size:9px;font-weight:950;letter-spacing:.08em;padding:5px 8px;border-radius:6px;background:#32202b;color:#ff9aad}.pill.free{background:#12382d;color:#80f0bd}.pill.verified{left:auto;right:11px;background:#12382d;color:#80f0bd}.body{padding:13px}.body h3{margin:0 0 3px;font-size:15px}.muted{color:var(--muted);font-size:11px}.details{display:grid;gap:5px;margin:12px 0;color:#c5cedb;font-size:11px}.details span{color:var(--muted)}.actions{display:flex;gap:7px}.btn{flex:1;text-align:center;text-decoration:none;color:white}.btn.primary{background:linear-gradient(120deg,#ff405d,#bf1034);border:0}.empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);padding:38px;color:var(--muted);border-radius:14px}
-.pager{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0}.pager button:disabled{opacity:.35;cursor:not-allowed}.pager span{color:var(--muted);font-size:12px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}.sectionHead h2{font-size:18px;margin:0}.sectionHead small{color:var(--muted)}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{padding:16px}.panel h3{margin:0 0 5px}.panel p{font-size:11px;margin:0 0 12px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .field{flex:1;min-width:160px}.smallbtn{background:#202a3b;border:1px solid #344158;color:#fff}.feedStatus{font-size:11px;color:var(--muted);margin-top:9px;min-height:18px}.file{display:none}footer{border-top:1px solid var(--line);margin-top:30px;padding:16px 0;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.heroBox{min-height:110px}}@media(max-width:560px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}.live{font-size:8px}.hero{padding-top:28px}}
-</style></head>
-<style>
-.live.warn{border-color:#5b4828;color:var(--amber)}.live.err{border-color:#5b2330;color:#ff7185}
-.visual{overflow:hidden}.thumb{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}.visual{cursor:pointer}.pill.p3d{top:auto;bottom:10px;background:#1b2a4d;color:#9cc3ff}.pill.zh{top:auto;bottom:10px;left:auto;right:11px;background:#1c2433;color:#aab6c8}
-#viewer{position:fixed;inset:0;z-index:50;background:rgba(6,8,13,.97);display:flex;flex-direction:column}#viewer[hidden]{display:none}
-.vbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.vtitle{flex:1;font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vtabs{display:flex;gap:6px}.vtabs button,.vx{cursor:pointer;border:1px solid var(--line);background:#151c2a;color:#aeb9ca;border-radius:9px;padding:8px 12px;font-weight:800;font-size:12px}.vtabs button.on{background:#3a1522;border-color:#a52d49;color:#fff}
-.vstage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+:root{--bg:#f6f6f4;--card:#fff;--soft:#ecece8;--line:#e2e2de;--txt:#1c1c1a;--muted:#6d6d68;--green:#2f7d52;--amber:#8a5a0a;--red:#a8323f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}.wrap{max-width:1100px;margin:auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px}h1{font-size:20px;font-weight:600;margin:0}header small{display:block;color:var(--muted);font-size:12px}
+.live{font-size:12px;color:var(--green);white-space:nowrap}.live.warn{color:var(--amber)}.live.err{color:var(--red)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12px;margin-bottom:12px}.stats b{color:var(--txt);font-weight:600}
+input,select{width:100%;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--txt)}
+#q{border-radius:22px;padding:10px 16px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.filters label{font-size:11px;color:var(--muted)}.filters select{margin-top:2px;font-size:13px}
+.tabs{display:flex;gap:6px;overflow:auto;margin:10px 0}.tab,.smallbtn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:20px;padding:7px 14px;font:inherit;font-size:12px;white-space:nowrap}.tab.active{background:var(--txt);border-color:var(--txt);color:#fff}
+.notice{color:var(--muted);font-size:11px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;min-width:0}
+.visual{aspect-ratio:1;background:var(--soft);border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center;cursor:pointer}.thumb{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}.emoji{font-size:40px}
+.pill{position:absolute;left:6px;top:6px;font-size:10px;padding:2px 7px;border-radius:20px;background:#fff;color:var(--green)}.pill.up{color:var(--amber)}.pill.p3d{top:auto;bottom:6px;color:var(--txt)}.pill.zh{left:auto;right:6px;top:auto;bottom:6px;color:var(--muted)}
+.card h3{font-size:13px;font-weight:600;margin:8px 0 2px;overflow-wrap:anywhere}.price{font-size:12px;margin-bottom:6px}
+dl{margin:0 0 8px;font-size:11px}dl div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}dt{color:var(--muted);flex:none}dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere}
+.actions{display:flex;gap:6px;margin-top:auto}.btn{flex:1;text-align:center;text-decoration:none;color:var(--txt);background:var(--soft);border-radius:8px;padding:8px;font-size:12px}.btn.primary{background:var(--txt);color:#fff}
+.empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);padding:32px 16px;color:var(--muted);border-radius:14px}
+.pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0}.pager button:disabled{opacity:.4;cursor:not-allowed}.pager span{color:var(--muted);font-size:12px;text-align:center}
+.refresh{display:flex;justify-content:flex-end}footer{border-top:1px solid var(--line);margin-top:20px;padding:12px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}#viewer[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.vtitle{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtabs{display:flex;gap:6px}.vtabs button,.vx{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:7px 12px;font:inherit;font-size:12px}.vtabs button.on{background:var(--txt);color:#fff}
+.vstage{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--soft);touch-action:none;user-select:none;-webkit-user-select:none}
 .vstage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform-origin:center}
 #vTilt{position:absolute;inset:0;display:none}#vCanvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none}
-.vmsg{position:absolute;left:12px;right:12px;bottom:12px;background:#211b12;border:1px solid #5b4828;color:#eacb91;border-radius:11px;padding:9px 12px;font-size:11px;display:none;text-align:center;z-index:2}
-.vfoot{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}.vhint{font-size:10px;color:var(--muted);text-align:center;padding:0 14px 8px}
-.stat b.sm{font-size:17px;padding-top:6px}.refresh{display:flex;justify-content:flex-end;margin:6px 0 0}
+.vmsg{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid var(--line);color:var(--amber);border-radius:10px;padding:8px 12px;font-size:11px;display:none;text-align:center;z-index:2}
+.vhint{font-size:11px;color:var(--muted);text-align:center;padding:6px 12px}#vDetails{max-height:38vh;overflow:auto;margin:0;padding:0 14px;font-size:12px;flex:none}
+.vfoot{display:flex;gap:8px;padding:10px 12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wrap{padding:12px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.card dl div{flex-direction:column;gap:0}.card dd{text-align:left}}
 </style>
+</head>
 <body><div class="wrap">
-<header><div class="brand"><div class="logo">B</div><div>BAEXHUB<small>UGC INTELLIGENCE / V3 LIVE</small></div></div><div class="live" id="live">● MEMUAT…</div></header>
-<section class="hero"><div><div class="eyebrow">Roblox free UGC radar • live</div><h1>Free UGC.<br><span>Update otomatis.</span></h1><p>Daftar free UGC (0 Robux) diambil dari katalog Roblox oleh GitHub Actions, dipisah jadi <b>belum hadir</b> dan <b>sudah hadir</b> lengkap dengan jumlahnya.</p></div><div class="heroBox"><div class="core">✦</div></div></section>
-<section class="stats">
-<div class="stat"><b id="cntUp">0</b><span>Belum hadir</span></div>
-<div class="stat"><b id="cntRel">0</b><span>Sudah hadir</span></div>
-<div class="stat"><b id="cntFree">0</b><span>Free tersedia sekarang</span></div>
-<div class="stat"><b id="updated" class="sm">—</b><span>Update terakhir</span></div>
-</section>
-<div class="toolbar"><div class="search"><input id="q" placeholder="Cari nama item atau kreator..."></div><select id="sort"><option value="new">Terbaru / terdekat</option><option value="name">Nama A–Z</option></select><select id="pageSize"><option value="20">20 per halaman</option><option value="50">50 per halaman</option><option value="100">100 per halaman</option></select></div>
+<header><div><h1>UGC gratis</h1><small>BaexHub UGC Finder</small></div><div class="live" id="live">● Memuat…</div></header>
+<div class="stats"><span><b id="cntUp">0</b> belum hadir</span><span><b id="cntRel">0</b> sudah hadir</span><span><b id="cntFree">0</b> free tersedia</span><span>update <b id="updated">—</b></span></div>
+<input id="q" placeholder="Cari nama item atau kreator..." aria-label="Cari item atau kreator">
+<div class="filters">
+<label>Type<select id="fType"></select></label>
+<label>Placement<select id="fPlace"></select></label>
+<label>Creator<select id="fCreator"></select></label>
+<label>Quantity sold<select id="fSold"><option value="">Semua</option><option value="left">Masih ada stok</option><option value="out">Habis</option><option value="none">Data tidak ada</option></select></label>
+<label>Urutkan<select id="sort"><option value="new">Waktu muncul terbaru</option><option value="sold">Terjual terbanyak</option><option value="name">Nama A–Z</option></select></label>
+<label>Per halaman<select id="pageSize"><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label>
+</div>
 <div class="tabs"><button class="tab active" data-tab="all" id="tAll">Semua</button><button class="tab" data-tab="upcoming" id="tUp">Belum hadir</button><button class="tab" data-tab="released" id="tRel">Sudah hadir</button></div>
-<div class="notice" id="note">⚠ Bagian <b>belum hadir</b> hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual. Hadiah event yang belum diumumkan tidak ada datanya di mana pun, jadi jumlahnya bisa kecil atau nol.</div>
+<div class="notice" id="note">Bagian belum hadir hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual.</div>
 <div class="grid" id="cards"></div>
 <div class="pager"><button class="smallbtn" id="prev">← Sebelumnya</button><span id="pageInfo">Halaman 1 dari 1</span><button class="smallbtn" id="next">Berikutnya →</button></div>
 <div class="refresh"><button class="smallbtn" id="refresh">↻ Muat ulang data</button></div>
 <footer><span>BAEXHUB © 2026 • UGC Finder V3 Live</span><span>Sumber: katalog Roblox via GitHub Actions • auto-refresh 5 menit</span></footer>
 </div>
 <div id="viewer" hidden>
-<div class="vbar"><div class="vtitle" id="vTitle"></div><div class="vtabs"><button id="vZoom" class="on">Zoom</button><button id="v3d">3D</button></div><button class="vx" id="vClose">✕</button></div>
+<div class="vbar"><div class="vtitle" id="vTitle"></div><div class="vtabs"><button id="vZoom" class="on">Zoom</button><button id="v3d">3D</button></div><button class="vx" id="vClose" aria-label="Tutup">✕</button></div>
 <div class="vstage" id="vStage"><img id="vImg" alt="" draggable="false"><div id="vTilt"><img id="vTiltImg" alt="" draggable="false"></div><canvas id="vCanvas"></canvas><div class="vmsg" id="vMsg"></div></div>
 <div class="vhint" id="vHint"></div>
+<dl id="vDetails"></dl>
 <div class="vfoot"><a class="btn primary" id="vItem" target="_blank" rel="noopener">Item ↗</a><a class="btn" id="vCreator" target="_blank" rel="noopener">Kreator ↗</a></div>
 </div>
 <script>
 const CFG={repo:"USERNAME/REPO",branch:"main"}; // hanya perlu diisi jika halaman TIDAK di github.io
 const $=id=>document.getElementById(id);
 let items=[],meta={},tab="all",page=1;
-const free=()=>true;
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeUrl(v,f){try{let u=new URL(v||f);return ["https:","http:"].includes(u.protocol)?u.href:f}catch{return f}}
 function ago(iso){let m=Math.round((Date.now()-new Date(iso).getTime())/60000);if(!Number.isFinite(m))return"—";if(m<1)return"baru saja";if(m<60)return m+" menit lalu";if(m<1440)return Math.floor(m/60)+" jam lalu";return Math.floor(m/1440)+" hari lalu"}
-function countdown(d,s){if(s==="released")return"Sudah hadir";if(!d)return"Jadwal belum diumumkan";let t=new Date(d+"T00:00:00").getTime()-Date.now();if(!Number.isFinite(t))return"Jadwal belum valid";if(t<=0)return"Hari ini / cek status";return Math.ceil(t/86400000)+" hari lagi"}
+function countdown(d){if(!d)return"Jadwal belum diumumkan";let t=new Date(d+"T00:00:00").getTime()-Date.now();if(!Number.isFinite(t))return"Jadwal belum valid";if(t<=0)return"Hari ini / cek status";return Math.ceil(t/86400000)+" hari lagi"}
+function wib(iso){const d=new Date(iso||"");if(!Number.isFinite(d.getTime()))return"—";return new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(d)+" WIB"}
+const appeared=x=>Date.parse(x.createdAt||x.firstSeen||"")||0;
+const isNum=v=>typeof v==="number"&&Number.isFinite(v);
+const soldText=x=>isNum(x.sold)&&isNum(x.totalQty)?`${x.sold}/${x.totalQty}`:"—";
+function soldState(x){if(!isNum(x.sold)||!isNum(x.totalQty))return"none";return x.sold>=x.totalQty?"out":"left"}
+function row(label,value){return `<div><dt>${label}</dt><dd>${esc(value??"—")}</dd></div>`}
+function mainRows(x){
+  const time=x.createdAt?row("Dibuat",wib(x.createdAt)):row("Terdeteksi",wib(x.firstSeen));
+  const soon=x.status==="upcoming"?row("Jadwal",countdown(x.releaseDate)):"";
+  return row("Creator",x.creator||null)+row("Type",x.typeName)+row("Placement",x.placement)+row("Quantity sold",soldText(x))+time+soon;
+}
+function allRows(x){
+  return row("Price",x.price||"0 Robux")+row("Creator",x.creator||null)+row("Tipe kreator",x.creatorType)+row("Type",x.typeName)+row("Placement",x.placement)+row("Quantity sold",soldText(x))+row("Max per user",x.maxPerUser)+row("Favorites",x.favorites)+row("Dibuat",wib(x.createdAt))+row("Terdeteksi",wib(x.firstSeen))+(x.status==="upcoming"?row("Jadwal",x.releaseDate):"");
+}
+function fillSelect(id,key){
+  const el=$(id),keep=el.value;
+  const values=[...new Set(items.map(x=>x[key]).filter(Boolean))];
+  if(keep&&!values.includes(keep))values.push(keep);
+  values.sort((a,b)=>String(a).localeCompare(String(b)));
+  el.innerHTML='<option value="">Semua</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  el.value=keep;
+}
+function fillFilters(){fillSelect("fType","typeName");fillSelect("fPlace","placement");fillSelect("fCreator","creator")}
 function sources(){
   const s=["ugc.json"],h=location.hostname;
   if(h.endsWith(".github.io")){const u=h.split(".")[0],r=location.pathname.split("/")[1];if(r)s.push(`https://raw.githubusercontent.com/${u}/${r}/main/ugc.json`)}
@@ -66,12 +100,12 @@ function sources(){
   return s;
 }
 function setLive(state){
-  const el=$("live");let cls="live",txt="● LIVE";
-  if(state==="loading")txt="● MEMUAT…";
-  else if(state==="error"){cls+=" err";txt="● GAGAL MEMUAT"}
-  else if(state==="cache"){cls+=" warn";txt="● DATA CACHE"}
-  else if(!meta.updated){cls+=" warn";txt="● MENUNGGU DATA PERTAMA"}
-  else if(Date.now()-new Date(meta.updated).getTime()>3*3600*1000){cls+=" warn";txt="● DATA LAMA"}
+  const el=$("live");let cls="live",txt="● Live";
+  if(state==="loading")txt="● Memuat…";
+  else if(state==="error"){cls+=" err";txt="● Gagal memuat"}
+  else if(state==="cache"){cls+=" warn";txt="● Data cache"}
+  else if(!meta.updated){cls+=" warn";txt="● Menunggu data pertama"}
+  else if(Date.now()-new Date(meta.updated).getTime()>3*3600*1000){cls+=" warn";txt="● Data lama"}
   el.className=cls;el.textContent=txt;
 }
 async function load(){
@@ -84,42 +118,54 @@ async function load(){
       if(!d||!Array.isArray(d.items))continue;
       items=d.items;meta=d;
       try{localStorage.setItem("baexhub_ugc_v3",JSON.stringify(d))}catch{}
-      render();setLive();return;
+      fillFilters();render();setLive();return;
     }catch{}
   }
   try{
     const c=JSON.parse(localStorage.getItem("baexhub_ugc_v3")||"null");
-    if(c&&Array.isArray(c.items)){items=c.items;meta=c;render();setLive("cache");return}
+    if(c&&Array.isArray(c.items)){items=c.items;meta=c;fillFilters();render();setLive("cache");return}
   }catch{}
-  render();setLive("error");
+  fillFilters();render();setLive("error");
+}
+function filtered(){
+  const q=$("q").value.toLowerCase(),sort=$("sort").value;
+  const type=$("fType").value,place=$("fPlace").value,creator=$("fCreator").value,sold=$("fSold").value;
+  const list=items.filter(x=>
+    (tab==="all"||(tab==="upcoming"?x.status==="upcoming":x.status!=="upcoming"))
+    &&(!type||x.typeName===type)&&(!place||x.placement===place)&&(!creator||x.creator===creator)
+    &&(!sold||soldState(x)===sold)
+    &&[x.name,x.creator].join(" ").toLowerCase().includes(q));
+  return list.sort((a,b)=>{
+    if(sort==="name")return String(a.name).localeCompare(String(b.name));
+    if(sort==="sold")return (isNum(b.sold)?b.sold:-1)-(isNum(a.sold)?a.sold:-1);
+    if(a.status!==b.status)return a.status==="upcoming"?-1:1;
+    if(a.status==="upcoming")return String(a.releaseDate||"9999").localeCompare(String(b.releaseDate||"9999"));
+    return appeared(b)-appeared(a);
+  });
 }
 function render(){
-  const q=$("q").value.toLowerCase(),sort=$("sort").value,size=+$("pageSize").value;
-  const up=items.filter(x=>x.status==="upcoming"),rel=items.filter(x=>x.status!=="upcoming");
-  $("cntUp").textContent=up.length;$("cntRel").textContent=rel.length;$("cntFree").textContent=rel.length;
-  $("tAll").textContent=`Semua (${items.length})`;$("tUp").textContent=`Belum hadir (${up.length})`;$("tRel").textContent=`Sudah hadir (${rel.length})`;
+  const size=+$("pageSize").value;
+  const up=items.filter(x=>x.status==="upcoming").length,rel=items.length-up;
+  $("cntUp").textContent=up;$("cntRel").textContent=rel;$("cntFree").textContent=rel;
+  $("tAll").textContent=`Semua (${items.length})`;$("tUp").textContent=`Belum hadir (${up})`;$("tRel").textContent=`Sudah hadir (${rel})`;
   $("updated").textContent=meta.updated?ago(meta.updated):"—";
-  if(meta.notes)$("note").innerHTML="⚠ "+esc(meta.notes);
-  let list=items.filter(x=>(tab==="all"||(tab==="upcoming"&&x.status==="upcoming")||(tab==="released"&&x.status!=="upcoming"))&&[x.name,x.creator].join(" ").toLowerCase().includes(q));
-  list.sort((a,b)=>{
-    if(sort==="name")return String(a.name).localeCompare(String(b.name));
-    if(a.status!==b.status)return a.status==="upcoming"?-1:1;
-    return a.status==="upcoming"?String(a.releaseDate||"9999").localeCompare(String(b.releaseDate||"9999")):String(b.releaseDate||"").localeCompare(String(a.releaseDate||""));
-  });
+  if(meta.notes)$("note").textContent=meta.notes;
+  const list=filtered();
   const pages=Math.max(1,Math.ceil(list.length/size));page=Math.min(page,pages);
   const shown=list.slice((page-1)*size,page*size);
+  const emptyText=!meta.updated?"Belum ada data. Jalankan workflow “Update UGC data” di tab Actions repo GitHub-mu.":(tab==="upcoming"&&!up?"Belum ada item yang terdeteksi sebagai belum hadir. Tab ini terisi otomatis hanya jika katalog Roblox memberi tandanya.":"Tidak ada item yang cocok dengan filter ini.");
   $("cards").innerHTML=shown.length?shown.map(x=>{
-    const up=x.status==="upcoming";
-    const img=x.image?`<img class="thumb" src="${safeUrl(x.image,"")}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=emoji>🎁</span>'">`:`<span class="emoji">${esc(x.emoji||"🎁")}</span>`;
-    return `<article class="card"><div class="visual" data-key="${esc(x.key)}">${img}<span class="pill ${up?"":"free"}">${up?"BELUM HADIR":"SUDAH HADIR"}</span>${x.verified?'<span class="pill verified">✓ VERIFIED</span>':""}${x.model?'<span class="pill p3d">3D</span>':""}<span class="pill zh">⤢ ZOOM</span></div><div class="body"><h3>${esc(x.name||"Untitled UGC")}</h3><div class="muted">oleh ${esc(x.creator||"kreator tidak diketahui")}</div><div class="details"><div>◷ <b>${esc(x.releaseDate||"Belum ada jadwal")}</b> · ${up?countdown(x.releaseDate,x.status):"terdeteksi"}</div><div>Harga: <b>${esc(x.price||"0 Robux")}</b></div><div>Tipe kreator: ${esc(x.creatorType||"—")}</div></div><div class="actions"><a class="btn primary" href="${safeUrl(x.itemUrl,"https://www.roblox.com/catalog")}" target="_blank" rel="noopener">Item ↗</a><a class="btn" href="${safeUrl(x.creatorUrl,"https://www.roblox.com")}" target="_blank" rel="noopener">Kreator ↗</a></div></div></article>`;
-  }).join(""):`<div class="empty">${!meta.updated?"Belum ada data. Jalankan workflow “Update UGC data” di tab Actions repo GitHub-mu.":(tab==="upcoming"&&!q?"Belum ada item yang terdeteksi sebagai belum hadir. Sejauh ini katalog Roblox tidak memberi tanda jadwal rilis untuk item gratis, jadi tab ini terisi otomatis hanya jika tandanya muncul.":"Tidak ada item yang cocok dengan filter ini.")}</div>`;
+    const isUp=x.status==="upcoming";
+    const img=x.image?`<img class="thumb" src="${esc(safeUrl(x.image,""))}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=emoji>🎁</span>'">`:`<span class="emoji">${esc(x.emoji||"🎁")}</span>`;
+    return `<article class="card"><div class="visual" data-key="${esc(x.key)}">${img}<span class="pill ${isUp?"up":""}">${isUp?"Belum hadir":"Sudah hadir"}</span>${x.model?'<span class="pill p3d">3D</span>':""}<span class="pill zh">⤢ Zoom</span></div><h3>${esc(x.name||"Untitled UGC")}${x.verified?" ✓":""}</h3><div class="price">${esc(x.price||"0 Robux")}</div><dl>${mainRows(x)}</dl><div class="actions"><a class="btn primary" href="${esc(safeUrl(x.itemUrl,"https://www.roblox.com/catalog"))}" target="_blank" rel="noopener">Item ↗</a><a class="btn" href="${esc(safeUrl(x.creatorUrl,"https://www.roblox.com"))}" target="_blank" rel="noopener">Kreator ↗</a></div></article>`;
+  }).join(""):`<div class="empty">${emptyText}</div>`;
   $("pageInfo").textContent=`Halaman ${page} dari ${pages} • ${list.length} hasil`;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
 }
 function changed(){page=1;render()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(z=>z.classList.remove("active"));b.classList.add("active");tab=b.dataset.tab;changed()});
-$("q").addEventListener("input",changed);["sort","pageSize"].forEach(id=>$(id).addEventListener("change",changed));
-$("prev").onclick=()=>{page--;render();window.scrollTo({top:430,behavior:"smooth"})};
-$("next").onclick=()=>{page++;render();window.scrollTo({top:430,behavior:"smooth"})};
+$("q").addEventListener("input",changed);["fType","fPlace","fCreator","fSold","sort","pageSize"].forEach(id=>$(id).addEventListener("change",changed));
+$("prev").onclick=()=>{page--;render();window.scrollTo({top:0,behavior:"smooth"})};
+$("next").onclick=()=>{page++;render();window.scrollTo({top:0,behavior:"smooth"})};
 $("refresh").onclick=load;
 
 /* ===== Viewer: zoom, putar 2.5D, 3D asli (three.js) ===== */
@@ -132,7 +178,7 @@ const applyZ=()=>{if(Z.s<=1){Z.x=0;Z.y=0}vImg.style.transform=`translate(${Z.x}p
 const applyT=()=>{vTiltImg.style.transform=`perspective(900px) rotateX(${T.rx}deg) rotateY(${T.ry}deg)`};
 const pd=()=>{const a=[...P.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1};
 function setSrc(el,x){const hd=safeUrl(x.imageHd||x.image,"");if(!hd){el.removeAttribute("src");msg("Gambar belum tersedia.");return}el.onerror=()=>{const f=safeUrl(x.image,"");if(f&&el.src!==f)el.src=f};el.src=hd}
-function openViewer(x){cur=x;V.hidden=false;document.body.style.overflow="hidden";$("vTitle").textContent=x.name||"UGC";$("vItem").href=safeUrl(x.itemUrl,"https://www.roblox.com/catalog");$("vCreator").href=safeUrl(x.creatorUrl,"https://www.roblox.com");setMode("zoom")}
+function openViewer(x){cur=x;V.hidden=false;document.body.style.overflow="hidden";$("vTitle").textContent=x.name||"UGC";$("vDetails").innerHTML=allRows(x);$("vItem").href=safeUrl(x.itemUrl,"https://www.roblox.com/catalog");$("vCreator").href=safeUrl(x.creatorUrl,"https://www.roblox.com");setMode("zoom")}
 function closeViewer(){V.hidden=true;document.body.style.overflow="";viewTok++;stop3d();stopSway();cur=null}
 function setMode(m){
   viewTok++;mode=m;stop3d();stopSway();msg("");P.clear();
