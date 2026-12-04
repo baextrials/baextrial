@@ -18,24 +18,54 @@ OUT = os.path.join(ROOT, "ugc.json")
 CATALOG = "https://catalog.roblox.com/v1/search/items/details"
 THUMBS = "https://thumbnails.roblox.com/v1/assets"
 THUMB3D = "https://thumbnails.roblox.com/v1/assets-thumbnail-3d"
+ECONOMY = "https://economy.roblox.com/v2/assets/{}/details"
 UA = {"User-Agent": "Mozilla/5.0 (BaexHub UGC Finder)", "Accept": "application/json"}
 
 # Category Roblox: 11 = Accessories, 3 = Clothing (4 ditolak Roblox dengan HTTP 400). Bisa diubah lewat env CATEGORIES
 CATEGORIES = [int(c) for c in os.environ.get("CATEGORIES", "11,3").split(",") if c.strip()]
-PAGES_PER_CATEGORY = int(os.environ.get("PAGES", "6"))  # halaman per kombinasi kategori x urutan
-MAX_RELEASED = 600
+PAGES_PER_CATEGORY = int(os.environ.get("PAGES", "4"))
+MAX_RELEASED = 300
 PAGE_DELAY = 4            # jeda antar halaman katalog (Roblox cepat membalas 429)
 MODEL_BUDGET = int(os.environ.get("MODEL_BUDGET", "20"))  # maksimal item yang dicari model 3D-nya per jalan
 MODEL_MAX_TRY = 3
+CREATED_BUDGET = int(os.environ.get("CREATED_BUDGET", "20"))  # maksimal item yang dicari waktu dibuatnya per jalan
+CREATED_MAX_TRY = 3
 KEEP_UPCOMING_DAYS = 60
 NO_3D_TYPES = {2, 11, 12}  # t-shirt, shirt, pants: tidak punya model 3D
-# SortType katalog: 3 = terbaru diperbarui, 2 = terlaris, 1 = terfavorit (urutan beda = jendela item beda, hasilnya digabung)
-SORTS = [int(x) for x in os.environ.get("SORTS", "3,2,1").split(",") if x.strip()]
-ECONOMY = "https://economy.roblox.com/v2/assets/{}/details"
-VERIFY_BUDGET = int(os.environ.get("VERIFY_BUDGET", "30"))  # item lama yang dicek ulang harganya per jalan
-CARRY_MAX_HOURS = 24   # item lama yang tidak terbukti gratis dalam 24 jam disembunyikan
-BUNDLE_MAX_DAYS = 3
-DEADLINE = time.time() + int(os.environ.get("MAX_SECONDS", "900"))  # batas waktu total satu jalan
+
+# assetType (Enum.AssetType) -> (type, placement). Nilai angka dari dokumentasi Roblox,
+# teks type/placement adalah pengelompokan situs ini (bukan teks resmi marketplace).
+ASSET_TYPES = {
+    2: ("Classic Clothing", "Clothing | T-Shirt"),
+    8: ("Head Accessories", "Accessories | Head"),
+    11: ("Classic Clothing", "Clothing | Shirt"),
+    12: ("Classic Clothing", "Clothing | Pants"),
+    17: ("Body", "Body | Head"),
+    18: ("Body", "Body | Face"),
+    19: ("Gear", "Gear"),
+    41: ("Hair Accessories", "Accessories | Hair"),
+    42: ("Face Accessories", "Accessories | Face"),
+    43: ("Neck Accessories", "Accessories | Neck"),
+    44: ("Shoulder Accessories", "Accessories | Shoulder"),
+    45: ("Front Accessories", "Accessories | Front"),
+    46: ("Back Accessories", "Accessories | Back"),
+    47: ("Waist Accessories", "Accessories | Waist"),
+    57: ("Ear Accessories", "Accessories | Ear"),
+    58: ("Eye Accessories", "Accessories | Eye"),
+    61: ("Emote", "Animation | Emote"),
+    64: ("Layered Clothing", "Clothing | T-Shirt"),
+    65: ("Layered Clothing", "Clothing | Shirt"),
+    66: ("Layered Clothing", "Clothing | Pants"),
+    67: ("Layered Clothing", "Clothing | Jacket"),
+    68: ("Layered Clothing", "Clothing | Sweater"),
+    69: ("Layered Clothing", "Clothing | Shorts"),
+    70: ("Layered Clothing", "Clothing | Left Shoe"),
+    71: ("Layered Clothing", "Clothing | Right Shoe"),
+    72: ("Layered Clothing", "Clothing | Dress/Skirt"),
+    76: ("Face Accessories", "Accessories | Eyebrow"),
+    77: ("Face Accessories", "Accessories | Eyelash"),
+    79: ("Body", "Body | Dynamic Head"),
+}
 
 NOTES = ("Bagian belum hadir hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual. "
          "Hadiah event dalam game yang belum diumumkan tidak punya data publik, jadi jumlahnya bisa kecil atau nol.")
@@ -78,7 +108,7 @@ def get(url, params=None, retries=4):
 
 
 def get_once(url, params=None):
-    """Satu kali coba, untuk tahap 3D. 429 langsung dilaporkan supaya jalan berikutnya yang lanjut."""
+    """Satu kali coba, untuk tahap pengayaan. 429 langsung dilaporkan supaya jalan berikutnya yang lanjut."""
     if params:
         url += "?" + urllib.parse.urlencode(params)
     try:
@@ -90,20 +120,17 @@ def get_once(url, params=None):
         raise
 
 
-def fetch_category(cat, sort):
+def fetch_category(cat):
     """Return (rows, lengkap). Kalau satu halaman gagal, halaman yang sudah didapat tetap dipakai."""
     out, cursor = [], None
     for n in range(PAGES_PER_CATEGORY):
-        if time.time() > DEADLINE:
-            log("batas waktu tercapai, berhenti mengambil katalog")
-            return out, False
-        p = {"Category": cat, "MaxPrice": 0, "SortType": sort, "Limit": 30}
+        p = {"Category": cat, "MaxPrice": 0, "SortType": 3, "Limit": 30}
         if cursor:
             p["Cursor"] = cursor
         try:
             d = get(CATALOG, p)
         except Exception as e:
-            log(f"category {cat} sort {sort} halaman {n + 1} gagal: {e}")
+            log(f"category {cat} halaman {n + 1} gagal: {e}")
             return out, False
         out += d.get("data", [])
         cursor = d.get("nextPageCursor")
@@ -116,11 +143,40 @@ def fetch_category(cat, sort):
 def parse_iso(v):
     try:
         v = v.strip().replace("Z", "+00:00")
-        v = re.sub(r"\.(\d{6})\d+", r".\1", v)  # potong pecahan detik > 6 digit
+        # samakan pecahan detik menjadi 6 digit
+        v = re.sub(r"\.(\d+)", lambda m: "." + m.group(1)[:6].ljust(6, "0"), v)
         dt = datetime.fromisoformat(v)
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except Exception:
         return None
+
+
+def iso_or_none(v):
+    dt = parse_iso(v) if isinstance(v, str) else None
+    return dt.isoformat(timespec="seconds") if dt else None
+
+
+def count_or_none(v):
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else None
+
+
+def item_details(d):
+    """Detail tambahan. None = Roblox tidak mengirim datanya (beda dengan angka 0 asli)."""
+    if d.get("itemType") == "Bundle":
+        type_name, placement = "Bundle", None
+    else:
+        type_name, placement = ASSET_TYPES.get(d.get("assetType"), (None, None))
+    total = count_or_none(d.get("totalQuantity"))
+    left = count_or_none(d.get("unitsAvailableForConsumption"))
+    sold = total - left if total and left is not None and left <= total else None
+    return {
+        "typeName": type_name,
+        "placement": placement,
+        "totalQty": total or None,
+        "sold": sold,
+        "maxPerUser": count_or_none(d.get("quantityLimitPerUser")) or None,
+        "favorites": count_or_none(d.get("favoriteCount")),
+    }
 
 
 def future_start(d, now):
@@ -146,13 +202,14 @@ def dump_fields(rows):
     """Opsi 1: cetak struktur data asli ke log supaya kelihatan ada/tidaknya field jadwal rilis."""
     if not rows:
         return
-    log("FIELDS:", sorted(rows[0].keys()))
+    log("FIELDS:", sorted({k for r in rows for k in r}))
     log("SAMPLE:", json.dumps(rows[0], ensure_ascii=False)[:1200])
     log("priceStatus:", dict(Counter(str(r.get("priceStatus")) for r in rows)))
     log("itemStatus:", dict(Counter(json.dumps(r.get("itemStatus", [])) for r in rows)))
     hits = sorted({k for r in rows for k in r
-                   if any(t in k.lower() for t in ("date", "time", "start", "release", "sale", "soon", "deadline"))})
-    log("FIELD BERBAU JADWAL:", hits)
+                   if any(t in k.lower() for t in ("date", "time", "start", "release", "sale", "soon", "deadline",
+                                                   "created", "quantity", "units"))})
+    log("FIELD BERBAU JADWAL/JUMLAH:", hits)
 
 
 def thumbnails(ids, size):
@@ -169,6 +226,33 @@ def thumbnails(ids, size):
             log(f"thumbnail {size} gagal:", e)
         time.sleep(1)
     return m
+
+
+def add_created(final):
+    """Isi waktu dibuat dari economy API untuk item yang tidak membawanya dari katalog."""
+    todo = [r for r in final if r.get("type") == "Asset" and r.get("id") and not r.get("createdAt")
+            and r.get("createdTry", 0) < CREATED_MAX_TRY]
+    for r in todo[:CREATED_BUDGET]:
+        try:
+            created = iso_or_none(get_once(ECONOMY.format(r["id"])).get("Created"))
+            if created:
+                r["createdAt"] = created
+            else:
+                r["createdTry"] = r.get("createdTry", 0) + 1
+        except RateLimited:
+            log("waktu dibuat: kena 429, dilanjutkan di jalan berikutnya")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                log(f"waktu dibuat: ditolak HTTP {e.code}, tahap ini dihentikan")
+                break
+            r["createdTry"] = r.get("createdTry", 0) + 1
+            log(f"waktu dibuat {r['id']} gagal: {e}")
+        except Exception as e:
+            r["createdTry"] = r.get("createdTry", 0) + 1
+            log(f"waktu dibuat {r['id']} gagal: {e}")
+        time.sleep(2)
+    log(f"waktu dibuat: total terisi {sum(1 for r in final if r.get('createdAt'))} dari {len(final)}")
 
 
 def add_models(final):
@@ -201,40 +285,6 @@ def add_models(final):
     log(f"3D: dicoba {done}, total punya model {sum(1 for r in final if r.get('model'))}")
 
 
-def verify_carried(carried, now_iso):
-    """Cek ulang harga item lama (API ekonomi). Yang sudah tidak gratis dibuang."""
-    drop, checked = set(), 0
-    for x in carried:
-        if checked >= VERIFY_BUDGET or time.time() > DEADLINE:
-            break
-        checked += 1
-        try:
-            d = get_once(ECONOMY.format(x["id"]))
-            if bool(d.get("IsForSale")) and d.get("PriceInRobux") in (None, 0):
-                x["checkedAt"] = now_iso
-                x.pop("verifyFail", None)
-            else:
-                drop.add(x["key"])
-        except RateLimited:
-            log("cek harga: kena 429, dilanjutkan di jalan berikutnya")
-            break
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                drop.add(x["key"])
-            else:
-                x["verifyFail"] = x.get("verifyFail", 0) + 1
-                if x["verifyFail"] >= 3:
-                    drop.add(x["key"])
-        except Exception as e:
-            log(f"cek harga {x['id']} gagal: {e}")
-            x["verifyFail"] = x.get("verifyFail", 0) + 1
-            if x["verifyFail"] >= 3:
-                drop.add(x["key"])
-        time.sleep(1.5)
-    log(f"cek harga: {checked} dicek, {len(drop)} dibuang (tidak gratis / hilang)")
-    return [x for x in carried if x["key"] not in drop]
-
-
 def revive(x):
     x = dict(x)
     t, _, i = x.get("key", "").partition(":")
@@ -250,28 +300,21 @@ def main():
     old = {}
     if os.path.exists(OUT):
         try:
-            prev_data = json.load(open(OUT, encoding="utf-8"))
-            for x in prev_data.get("items", []):
-                x.setdefault("checkedAt", prev_data.get("updated") or x.get("firstSeen", ""))
-                x.setdefault("lastSeen", x["checkedAt"])
-                old[x["key"]] = x
+            with open(OUT, encoding="utf-8") as f:
+                for x in json.load(f).get("items", []):
+                    old[x["key"]] = x
         except Exception as e:
             log("ugc.json lama tidak terbaca:", e)
 
     raw, partial = {}, False
     for cat in CATEGORIES:
-        for sort in SORTS:
-            if time.time() > DEADLINE:
-                partial = True
-                break
-            rows, ok = fetch_category(cat, sort)
-            partial = partial or not ok
-            log(f"category {cat} sort {sort}: {len(rows)} item" + ("" if ok else " (parsial)"))
-            for d in rows:
-                if d.get("id") is not None:
-                    raw.setdefault(f"{d.get('itemType', 'Asset')}:{d['id']}", d)
-            time.sleep(PAGE_DELAY)
-    log(f"total unik dari katalog: {len(raw)}")
+        rows, ok = fetch_category(cat)
+        partial = partial or not ok
+        log(f"category {cat}: {len(rows)} item" + ("" if ok else " (parsial)"))
+        for d in rows:
+            if d.get("id") is not None:
+                raw[f"{d.get('itemType', 'Asset')}:{d['id']}"] = d
+        time.sleep(PAGE_DELAY)
 
     if not raw:
         log("tidak ada data sama sekali, ugc.json lama dipertahankan")
@@ -298,12 +341,15 @@ def main():
             "status": "upcoming" if start else "released", "price": "0 Robux",
             "releaseDate": start.date().isoformat() if start else first[:10],
             "emoji": "🎁", "itemUrl": item_url, "creatorUrl": creator_url,
-            "verified": bool(d.get("hasVerifiedBadge")), "firstSeen": first,
-            "lastSeen": now_iso, "checkedAt": now_iso,
+            "verified": bool(d.get("hasVerifiedBadge") or d.get("creatorHasVerifiedBadge")), "firstSeen": first,
         }
-        for k in ("image", "imageHd", "model", "modelTry"):  # jangan ambil ulang yang sudah ada
+        rec.update(item_details(d))
+        for k in ("image", "imageHd", "model", "modelTry", "createdAt", "createdTry"):  # jangan ambil ulang
             if k in prev:
                 rec[k] = prev[k]
+        created = iso_or_none(d.get("itemCreatedUtc"))
+        if created:
+            rec["createdAt"] = created
         recs[key] = rec
 
     # upcoming lama yang belum muncul sebagai released: pertahankan sementara
@@ -314,23 +360,10 @@ def main():
                 and (x.get("releaseDate") or "9999") >= today:
             recs[key] = revive(x)
 
-    # akumulasi: item lama yang tidak terlihat kali ini tetap disimpan, tapi harganya dicek ulang bertahap
-    cut_carry = (now - timedelta(hours=CARRY_MAX_HOURS)).isoformat()
-    cut_bundle = (now - timedelta(days=BUNDLE_MAX_DAYS)).isoformat()
-    carried = []
-    for key, x in old.items():
-        if key in recs or x.get("status") == "upcoming":
-            continue
-        x = revive(x)
-        if x["type"] == "Bundle":
-            if x.get("lastSeen", "") >= cut_bundle:
-                recs[key] = x
-        elif x.get("checkedAt", "") >= cut_carry:
-            carried.append(x)
-    carried.sort(key=lambda r: r.get("checkedAt", ""))
-    carried = verify_carried(carried, now_iso)
-    for x in carried:
-        recs[x["key"]] = x
+    if partial:  # Roblox membatasi request: jangan buang item lama
+        for key, x in old.items():
+            if key not in recs and x.get("status") != "upcoming":
+                recs[key] = revive(x)
 
     released = sorted((r for r in recs.values() if r["status"] != "upcoming"),
                       key=lambda r: r["firstSeen"], reverse=True)[:MAX_RELEASED]
@@ -346,23 +379,23 @@ def main():
         if not r.get("imageHd") and r["id"] in t420:
             r["imageHd"] = t420[r["id"]]
 
+    add_created(final)
     add_models(final)
 
     data = {
         "updated": now_iso,
         "source": "catalog.roblox.com",
         "counts": {"upcoming": len(upcoming), "released": len(released), "free": len(released),
-                   "with3d": sum(1 for r in final if r.get("model")), "carried": len(carried)},
+                   "with3d": sum(1 for r in final if r.get("model"))},
         "notes": NOTES,
         "items": final,
     }
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(data, f, ensure_ascii=False, indent=1)
     os.replace(tmp, OUT)
     log(f"selesai: {len(upcoming)} belum hadir, {len(released)} sudah hadir")
 
 
 if __name__ == "__main__":
     main()
-           
