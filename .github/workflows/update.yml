@@ -1,8 +1,8 @@
 name: Update UGC data
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
+    schedule:
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
