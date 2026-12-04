@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f6f4">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#272a2f">
 <title>BaexHub UGC Finder V3 Live</title>
 <style>
-:root{--bg:#f6f6f4;--card:#fff;--soft:#ecece8;--line:#e2e2de;--txt:#1c1c1a;--muted:#6d6d68;--green:#2f7d52;--amber:#8a5a0a;--red:#a8323f}
+:root{color-scheme:dark;--bg:#272a2f;--card:#31353c;--soft:#43474d;--line:#464b53;--txt:#e8eaed;--muted:#8e949d;--blue:#1982d8;--bar:#aed6f7;--green:#5fcf95;--amber:#e8b45a;--red:#ff7b87}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}.wrap{max-width:1100px;margin:auto;padding:16px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px}h1{font-size:20px;font-weight:600;margin:0}header small{display:block;color:var(--muted);font-size:12px}
 .live{font-size:12px;color:var(--green);white-space:nowrap}.live.warn{color:var(--amber)}.live.err{color:var(--red)}
@@ -16,10 +16,11 @@ input,select{width:100%;min-width:0;background:var(--card);border:1px solid var(
 .notice{color:var(--muted);font-size:11px;margin:10px 0}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;min-width:0}
 .visual{aspect-ratio:1;background:var(--soft);border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center;cursor:pointer}.thumb{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}.emoji{font-size:40px}
-.pill{position:absolute;left:6px;top:6px;font-size:10px;padding:2px 7px;border-radius:20px;background:#fff;color:var(--green)}.pill.up{color:var(--amber)}.pill.p3d{top:auto;bottom:6px;color:var(--txt)}.pill.zh{left:auto;right:6px;top:auto;bottom:6px;color:var(--muted)}
+.pill{position:absolute;left:6px;top:6px;font-size:10px;padding:2px 7px;border-radius:20px;background:#202226;color:var(--green)}.pill.up{color:var(--amber)}.pill.p3d{top:auto;bottom:6px;color:var(--txt)}.pill.zh{left:auto;right:6px;top:auto;bottom:6px;color:var(--muted)}
 .card h3{font-size:13px;font-weight:600;margin:8px 0 2px;overflow-wrap:anywhere}.price{font-size:12px;margin-bottom:6px}
 dl{margin:0 0 8px;font-size:11px}dl div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}dt{color:var(--muted);flex:none}dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere}
-.actions{display:flex;gap:6px;margin-top:auto}.btn{flex:1;text-align:center;text-decoration:none;color:var(--txt);background:var(--soft);border-radius:8px;padding:8px;font-size:12px}.btn.primary{background:var(--txt);color:#fff}
+.btn.exp{display:block;flex:none;margin-bottom:6px;border:1px solid var(--txt);background:var(--card);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card dl+.exp{margin-top:auto}#vDetails a{color:var(--txt)}
+.actions{display:flex;gap:6px;margin-top:auto}.btn{flex:1;text-align:center;text-decoration:none;color:var(--txt);background:var(--soft);border-radius:8px;padding:8px;font-size:12px}.btn.primary{background:var(--blue);color:#fff}
 .empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);padding:32px 16px;color:var(--muted);border-radius:14px}
 .pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0}.pager button:disabled{opacity:.4;cursor:not-allowed}.pager span{color:var(--muted);font-size:12px;text-align:center}
 .refresh{display:flex;justify-content:flex-end}footer{border-top:1px solid var(--line);margin-top:20px;padding:12px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -29,37 +30,53 @@ dl{margin:0 0 8px;font-size:11px}dl div{display:flex;justify-content:space-betwe
 .vstage{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--soft);touch-action:none;user-select:none;-webkit-user-select:none}
 .vstage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform-origin:center}
 #vTilt{position:absolute;inset:0;display:none}#vCanvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none}
-.vmsg{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border:1px solid var(--line);color:var(--amber);border-radius:10px;padding:8px 12px;font-size:11px;display:none;text-align:center;z-index:2}
+.vmsg{position:absolute;left:12px;right:12px;bottom:12px;background:#202226;border:1px solid var(--line);color:var(--amber);border-radius:10px;padding:8px 12px;font-size:11px;display:none;text-align:center;z-index:2}
 .vhint{font-size:11px;color:var(--muted);text-align:center;padding:6px 12px}#vDetails{max-height:38vh;overflow:auto;margin:0;padding:0 14px;font-size:12px;flex:none}
 .vfoot{display:flex;gap:8px;padding:10px 12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wrap{padding:12px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.card dl div{flex-direction:column;gap:0}.card dd{text-align:left}}
+.tab.active,.vtabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.filterbox summary{cursor:pointer;color:var(--muted);font-size:13px;margin:10px 0}
+#q{border-radius:6px}
+.pages{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pages button{min-width:40px;height:40px;border:0;border-radius:6px;background:var(--soft);color:var(--txt);font:inherit;cursor:pointer}.pages button.on{background:#202226}.pages button:disabled{opacity:.4}.pages span{align-self:center;color:var(--muted)}
+.card{padding:0;overflow:hidden;border:0;cursor:pointer}.card h3{margin:0;padding:8px 10px;font-size:14px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visual{border-radius:0;background:var(--soft)}
+.cbody{padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.game{display:block;background:var(--blue);color:#fff;text-align:center;text-decoration:none;border-radius:6px;padding:10px 6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game.off{background:var(--soft);color:var(--muted)}
+.bar{height:12px;border-radius:8px;background:#202226;overflow:hidden}.bar i{display:block;height:100%;background:var(--bar);border-radius:8px}
+.stock{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.stock b{color:var(--txt);font-weight:400}.when{text-align:right;color:var(--muted);font-size:12px}
+.vbody{flex:1;min-height:0;overflow:auto}.vstage{flex:none;height:42vh}
+.info,.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:14px}.info{background:var(--card)}.info small{display:block;color:var(--muted)}.info div,.tile{min-width:0;overflow-wrap:anywhere}.info a{color:var(--txt)}
+.tile{background:var(--card);border-top:3px solid var(--blue);padding:10px}.tile small{display:block;color:#7fb6e0}.tile.wide{grid-column:1/-1;text-align:center}
+.copy{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}
+.vfoot .btn.primary{background:var(--blue)}
 </style>
 </head>
 <body><div class="wrap">
-<header><div><h1>UGC gratis</h1><small>BaexHub UGC Finder</small></div><div class="live" id="live">● Memuat…</div></header>
+<header><div><h1>Free UGC</h1><small>BaexHub UGC Finder</small></div><div class="live" id="live">● Memuat…</div></header>
 <div class="stats"><span><b id="cntUp">0</b> belum hadir</span><span><b id="cntRel">0</b> sudah hadir</span><span><b id="cntFree">0</b> free tersedia</span><span>update <b id="updated">—</b></span></div>
 <input id="q" placeholder="Cari nama item atau kreator..." aria-label="Cari item atau kreator">
-<div class="filters">
+<details class="filterbox"><summary>Filter dan urutan</summary><div class="filters">
 <label>Type<select id="fType"></select></label>
 <label>Placement<select id="fPlace"></select></label>
 <label>Creator<select id="fCreator"></select></label>
 <label>Quantity sold<select id="fSold"><option value="">Semua</option><option value="left">Masih ada stok</option><option value="out">Habis</option><option value="none">Data tidak ada</option></select></label>
 <label>Urutkan<select id="sort"><option value="new">Waktu muncul terbaru</option><option value="sold">Terjual terbanyak</option><option value="name">Nama A–Z</option></select></label>
 <label>Per halaman<select id="pageSize"><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label>
-</div>
+</div></details>
 <div class="tabs"><button class="tab active" data-tab="all" id="tAll">Semua</button><button class="tab" data-tab="upcoming" id="tUp">Belum hadir</button><button class="tab" data-tab="released" id="tRel">Sudah hadir</button></div>
 <div class="notice" id="note">Bagian belum hadir hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual.</div>
+<div class="pages" id="pagesTop"></div>
 <div class="grid" id="cards"></div>
-<div class="pager"><button class="smallbtn" id="prev">← Sebelumnya</button><span id="pageInfo">Halaman 1 dari 1</span><button class="smallbtn" id="next">Berikutnya →</button></div>
+<div class="pager"><span id="pageInfo">Halaman 1 dari 1</span></div>
 <div class="refresh"><button class="smallbtn" id="refresh">↻ Muat ulang data</button></div>
 <footer><span>BAEXHUB © 2026 • UGC Finder V3 Live</span><span>Sumber: katalog Roblox via GitHub Actions • auto-refresh 5 menit</span></footer>
 </div>
 <div id="viewer" hidden>
 <div class="vbar"><div class="vtitle" id="vTitle"></div><div class="vtabs"><button id="vZoom" class="on">Zoom</button><button id="v3d">3D</button></div><button class="vx" id="vClose" aria-label="Tutup">✕</button></div>
-<div class="vstage" id="vStage"><img id="vImg" alt="" draggable="false"><div id="vTilt"><img id="vTiltImg" alt="" draggable="false"></div><canvas id="vCanvas"></canvas><div class="vmsg" id="vMsg"></div></div>
+<div class="vbody"><div class="vstage" id="vStage"><img id="vImg" alt="" draggable="false"><div id="vTilt"><img id="vTiltImg" alt="" draggable="false"></div><canvas id="vCanvas"></canvas><div class="vmsg" id="vMsg"></div></div>
 <div class="vhint" id="vHint"></div>
-<dl id="vDetails"></dl>
+<div id="vDetails"></div></div>
 <div class="vfoot"><a class="btn primary" id="vItem" target="_blank" rel="noopener">Item ↗</a><a class="btn" id="vCreator" target="_blank" rel="noopener">Kreator ↗</a></div>
 </div>
 <script>
@@ -75,14 +92,45 @@ const appeared=x=>Date.parse(x.createdAt||x.firstSeen||"")||0;
 const isNum=v=>typeof v==="number"&&Number.isFinite(v);
 const soldText=x=>isNum(x.sold)&&isNum(x.totalQty)?`${x.sold}/${x.totalQty}`:"—";
 function soldState(x){if(!isNum(x.sold)||!isNum(x.totalQty))return"none";return x.sold>=x.totalQty?"out":"left"}
-function row(label,value){return `<div><dt>${label}</dt><dd>${esc(value??"—")}</dd></div>`}
-function mainRows(x){
-  const time=x.createdAt?row("Dibuat",wib(x.createdAt)):row("Terdeteksi",wib(x.firstSeen));
-  const soon=x.status==="upcoming"?row("Jadwal",countdown(x.releaseDate)):"";
-  return row("Creator",x.creator||null)+row("Type",x.typeName)+row("Placement",x.placement)+row("Quantity sold",soldText(x))+time+soon;
+const gamesOf=x=>(Array.isArray(x.games)?x.games:[]).filter(g=>g&&safeUrl(g.url,""));
+function gameLink(g,label,cls){return `<a class="${cls}" href="${esc(safeUrl(g.url,""))}" target="_blank" rel="noopener">${esc(label)}</a>`}
+const typeText=x=>x.typeName||null;
+function saleText(x){const v=x.saleLocation;if(!v)return gamesOf(x).length?"In-Game":null;if(v.startsWith("Experiences"))return"In-Game";return({ShopOnly:"Marketplace",ShopAndMyExperiences:"Marketplace + game kreator",ShopAndAllExperiences:"Marketplace + semua game",ShopAndExperiencesById:"Marketplace + game tertentu"})[v]||v}
+function stockHtml(x){
+  const ok=isNum(x.units)&&isNum(x.totalQty)&&x.totalQty>0;
+  const pct=ok?Math.max(0,Math.min(100,x.units/x.totalQty*100)):0;
+  return `<div class="bar"><i style="width:${pct}%"></i></div><div class="stock"><span>Stock</span><b>${ok?`${x.units} / ${x.totalQty}`:"—"}</b></div>`;
 }
-function allRows(x){
-  return row("Price",x.price||"0 Robux")+row("Creator",x.creator||null)+row("Tipe kreator",x.creatorType)+row("Type",x.typeName)+row("Placement",x.placement)+row("Quantity sold",soldText(x))+row("Max per user",x.maxPerUser)+row("Favorites",x.favorites)+row("Dibuat",wib(x.createdAt))+row("Terdeteksi",wib(x.firstSeen))+(x.status==="upcoming"?row("Jadwal",x.releaseDate):"");
+function cell(label,html){return `<div><small>${label}</small>${html}</div>`}
+function val(v){return esc(v??"—")}
+function tile(label,v,cls=""){return `<div class="tile ${cls}"><small>${label}</small>${val(v)}</div>`}
+function detailHtml(x){
+  const list=gamesOf(x);
+  const link=(u,t)=>safeUrl(u,"")?`<a href="${esc(safeUrl(u,""))}" target="_blank" rel="noopener">${esc(t)} ↗</a>`:val(t);
+  return `<div class="info">${
+    cell("Creator Store",link(x.creatorUrl,x.creator||"—"))+
+    cell("Asset ID",`${val(x.id)}<button class="copy" data-copy="${esc(x.id)}" aria-label="Salin Asset ID">⧉</button>`)+
+    cell("Creator Profile",val(x.creatorType==="Grup"?"Group":x.creatorType==="Pengguna"?"User":null))+
+    cell("Created",val(x.createdAt?wib(x.createdAt):null))+
+    cell("Type",val(typeText(x)))+
+    cell("Updated",val(x.updatedAt?wib(x.updatedAt):null))+
+    cell("Sale Location",val(saleText(x)))+
+    cell("Purchase Limit",val(x.maxPerUser))+
+    cell("Placement",val(x.placement))+
+    cell("Quantity Sold",val(soldText(x)))+
+    cell("Experience",list.length?list.map(g=>gameLink(g,g.name+" ↗","")).join("<br>"):"—")+
+    cell("Terdeteksi",val(x.firstSeen?wib(x.firstSeen):null))
+  }</div><div class="tiles">${
+    tile("Original Price",x.originalPrice)+
+    tile("Sale Status",x.hasResellers===true?"Ada reseller":x.hasResellers===false?"Tidak ada reseller":null)+
+    tile("Favorites",x.favorites)+
+    tile("Went Limited",null)+
+    tile("Best Price",x.bestPrice)+
+    tile("RAP",null)+
+    tile("Units Available",x.units)+
+    tile("Total Quantity",x.totalQty)+
+    tile("Initial Resale",null,"wide")
+  }</div>`;
 }
 function fillSelect(id,key){
   const el=$(id),keep=el.value;
@@ -155,17 +203,19 @@ function render(){
   const shown=list.slice((page-1)*size,page*size);
   const emptyText=!meta.updated?"Belum ada data. Jalankan workflow “Update UGC data” di tab Actions repo GitHub-mu.":(tab==="upcoming"&&!up?"Belum ada item yang terdeteksi sebagai belum hadir. Tab ini terisi otomatis hanya jika katalog Roblox memberi tandanya.":"Tidak ada item yang cocok dengan filter ini.");
   $("cards").innerHTML=shown.length?shown.map(x=>{
-    const isUp=x.status==="upcoming";
     const img=x.image?`<img class="thumb" src="${esc(safeUrl(x.image,""))}" alt="${esc(x.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=emoji>🎁</span>'">`:`<span class="emoji">${esc(x.emoji||"🎁")}</span>`;
-    return `<article class="card"><div class="visual" data-key="${esc(x.key)}">${img}<span class="pill ${isUp?"up":""}">${isUp?"Belum hadir":"Sudah hadir"}</span>${x.model?'<span class="pill p3d">3D</span>':""}<span class="pill zh">⤢ Zoom</span></div><h3>${esc(x.name||"Untitled UGC")}${x.verified?" ✓":""}</h3><div class="price">${esc(x.price||"0 Robux")}</div><dl>${mainRows(x)}</dl><div class="actions"><a class="btn primary" href="${esc(safeUrl(x.itemUrl,"https://www.roblox.com/catalog"))}" target="_blank" rel="noopener">Item ↗</a><a class="btn" href="${esc(safeUrl(x.creatorUrl,"https://www.roblox.com"))}" target="_blank" rel="noopener">Kreator ↗</a></div></article>`;
+    const g=gamesOf(x)[0],when=x.createdAt||x.firstSeen;
+    return `<article class="card" data-key="${esc(x.key)}" tabindex="0"><h3>${esc(x.name||"Untitled UGC")}${x.verified?" ✓":""}</h3><div class="visual">${img}${x.status==="upcoming"?'<span class="pill up">Belum hadir</span>':""}${x.model?'<span class="pill p3d">3D</span>':""}</div><div class="cbody">${g?gameLink(g,g.name,"game"):'<span class="game off">Game belum diketahui</span>'}${stockHtml(x)}<div class="when" title="${x.createdAt?"Dibuat":"Terdeteksi"} ${esc(wib(when))}">${ago(when)}</div></div></article>`;
   }).join(""):`<div class="empty">${emptyText}</div>`;
-  $("pageInfo").textContent=`Halaman ${page} dari ${pages} • ${list.length} hasil`;$("prev").disabled=page<=1;$("next").disabled=page>=pages;
+  $("pageInfo").textContent=`Halaman ${page} dari ${pages} • ${list.length} hasil`;
+  const nums=[...new Set([1,page-1,page,page+1,pages])].filter(n=>n>=1&&n<=pages).sort((a,b)=>a-b);
+  const btn=(n,label,off,on)=>`<button data-page="${n}" class="${on?"on":""}" ${off?"disabled":""}>${label}</button>`;
+  $("pagesTop").innerHTML=btn(page-1,"◀",page<=1)+nums.map((n,i)=>(i&&n-nums[i-1]>1?"<span>…</span>":"")+btn(n,n,false,n===page)).join("")+btn(page+1,"▶",page>=pages);
 }
 function changed(){page=1;render()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(z=>z.classList.remove("active"));b.classList.add("active");tab=b.dataset.tab;changed()});
 $("q").addEventListener("input",changed);["fType","fPlace","fCreator","fSold","sort","pageSize"].forEach(id=>$(id).addEventListener("change",changed));
-$("prev").onclick=()=>{page--;render();window.scrollTo({top:0,behavior:"smooth"})};
-$("next").onclick=()=>{page++;render();window.scrollTo({top:0,behavior:"smooth"})};
+$("pagesTop").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(!b||b.disabled)return;page=+b.dataset.page;render()});
 $("refresh").onclick=load;
 
 /* ===== Viewer: zoom, putar 2.5D, 3D asli (three.js) ===== */
@@ -178,7 +228,7 @@ const applyZ=()=>{if(Z.s<=1){Z.x=0;Z.y=0}vImg.style.transform=`translate(${Z.x}p
 const applyT=()=>{vTiltImg.style.transform=`perspective(900px) rotateX(${T.rx}deg) rotateY(${T.ry}deg)`};
 const pd=()=>{const a=[...P.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1};
 function setSrc(el,x){const hd=safeUrl(x.imageHd||x.image,"");if(!hd){el.removeAttribute("src");msg("Gambar belum tersedia.");return}el.onerror=()=>{const f=safeUrl(x.image,"");if(f&&el.src!==f)el.src=f};el.src=hd}
-function openViewer(x){cur=x;V.hidden=false;document.body.style.overflow="hidden";$("vTitle").textContent=x.name||"UGC";$("vDetails").innerHTML=allRows(x);$("vItem").href=safeUrl(x.itemUrl,"https://www.roblox.com/catalog");$("vCreator").href=safeUrl(x.creatorUrl,"https://www.roblox.com");setMode("zoom")}
+function openViewer(x){cur=x;V.hidden=false;document.body.style.overflow="hidden";$("vTitle").textContent=x.name||"UGC";$("vDetails").innerHTML=detailHtml(x);document.querySelector(".vbody").scrollTop=0;$("vItem").href=safeUrl(x.itemUrl,"https://www.roblox.com/catalog");$("vCreator").href=safeUrl(x.creatorUrl,"https://www.roblox.com");setMode("zoom")}
 function closeViewer(){V.hidden=true;document.body.style.overflow="";viewTok++;stop3d();stopSway();cur=null}
 function setMode(m){
   viewTok++;mode=m;stop3d();stopSway();msg("");P.clear();
@@ -226,7 +276,10 @@ $("vClose").onclick=closeViewer;document.addEventListener("keydown",e=>{if(e.key
 $("vZoom").onclick=()=>cur&&setMode("zoom");
 $("v3d").onclick=()=>{if(!cur)return;if(cur.model)setMode("three");else{setMode("tilt");msg("Model 3D belum tersedia untuk item ini (terisi bertahap atau memang tidak ada). Memakai mode putar 2.5D.")}};
 window.addEventListener("resize",resize3d);
-$("cards").addEventListener("click",e=>{const v=e.target.closest(".visual");if(!v)return;const x=items.find(i=>i.key===v.dataset.key);if(x)openViewer(x)});
+function openByKey(k){const x=items.find(i=>i.key===k);if(x)openViewer(x)}
+$("cards").addEventListener("click",e=>{if(e.target.closest("a"))return;const c=e.target.closest(".card");if(c)openByKey(c.dataset.key)});
+$("cards").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))openByKey(e.target.dataset.key)});
+$("vDetails").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b&&navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="✓"},()=>{})});
 stage.addEventListener("pointerdown",e=>{if(mode==="three")return;stage.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){Z.d0=pd();Z.s0=Z.s}T.auto=false});
 stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p)return;
   if(mode==="zoom"){if(P.size===1){Z.x+=e.clientX-p.x;Z.y+=e.clientY-p.y}else if(P.size===2){P.set(e.pointerId,{x:e.clientX,y:e.clientY});Z.s=Math.min(8,Math.max(1,Z.s0*pd()/Z.d0))}applyZ()}
