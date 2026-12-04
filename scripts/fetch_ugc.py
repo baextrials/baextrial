@@ -19,6 +19,7 @@ CATALOG = "https://catalog.roblox.com/v1/search/items/details"
 THUMBS = "https://thumbnails.roblox.com/v1/assets"
 THUMB3D = "https://thumbnails.roblox.com/v1/assets-thumbnail-3d"
 ECONOMY = "https://economy.roblox.com/v2/assets/{}/details"
+GAMES = "https://games.roblox.com/v1/games"
 UA = {"User-Agent": "Mozilla/5.0 (BaexHub UGC Finder)", "Accept": "application/json"}
 
 # Category Roblox: 11 = Accessories, 3 = Clothing (4 ditolak Roblox dengan HTTP 400). Bisa diubah lewat env CATEGORIES
@@ -28,8 +29,8 @@ MAX_RELEASED = 300
 PAGE_DELAY = 4            # jeda antar halaman katalog (Roblox cepat membalas 429)
 MODEL_BUDGET = int(os.environ.get("MODEL_BUDGET", "20"))  # maksimal item yang dicari model 3D-nya per jalan
 MODEL_MAX_TRY = 3
-CREATED_BUDGET = int(os.environ.get("CREATED_BUDGET", "20"))  # maksimal item yang dicari waktu dibuatnya per jalan
-CREATED_MAX_TRY = 3
+DETAIL_BUDGET = int(os.environ.get("DETAIL_BUDGET", "30"))  # maksimal item yang diambil detailnya per jalan
+DETAIL_MAX_TRY = 3
 KEEP_UPCOMING_DAYS = 60
 NO_3D_TYPES = {2, 11, 12}  # t-shirt, shirt, pants: tidak punya model 3D
 
@@ -176,6 +177,11 @@ def item_details(d):
         "sold": sold,
         "maxPerUser": count_or_none(d.get("quantityLimitPerUser")) or None,
         "favorites": count_or_none(d.get("favoriteCount")),
+        "units": left,
+        "originalPrice": count_or_none(d.get("price")),
+        "bestPrice": count_or_none(d.get("lowestResalePrice")) or count_or_none(d.get("lowestPrice")) or None,
+        "hasResellers": d.get("hasResellers") if isinstance(d.get("hasResellers"), bool) else None,
+        "saleLocation": d.get("saleLocationType") if isinstance(d.get("saleLocationType"), str) else None,
     }
 
 
@@ -228,31 +234,70 @@ def thumbnails(ids, size):
     return m
 
 
-def add_created(final):
-    """Isi waktu dibuat dari economy API untuk item yang tidak membawanya dari katalog."""
-    todo = [r for r in final if r.get("type") == "Asset" and r.get("id") and not r.get("createdAt")
-            and r.get("createdTry", 0) < CREATED_MAX_TRY]
-    for r in todo[:CREATED_BUDGET]:
+def add_details(final):
+    """Waktu dibuat + game tempat item dijual, dari economy API (satu request per item).
+    SaleLocation.UniverseIds belum terverifikasi: cek baris 'SaleLocation contoh' di log."""
+    todo = [r for r in final if r.get("type") == "Asset" and r.get("id")
+            and (not r.get("createdAt") or "universes" not in r)
+            and r.get("detailTry", 0) < DETAIL_MAX_TRY]
+    todo.sort(key=lambda r: r.get("detailTry", 0))  # yang belum pernah dicoba didahulukan
+    logged = False
+    for r in todo[:DETAIL_BUDGET]:
         try:
-            created = iso_or_none(get_once(ECONOMY.format(r["id"])).get("Created"))
-            if created:
+            d = get_once(ECONOMY.format(r["id"]))
+            if not logged:
+                log("SaleLocation contoh:", json.dumps(d.get("SaleLocation")), "| keys:", sorted(d))
+                logged = True
+            created = iso_or_none(d.get("Created"))
+            if created and not r.get("createdAt"):
                 r["createdAt"] = created
-            else:
-                r["createdTry"] = r.get("createdTry", 0) + 1
+            updated = iso_or_none(d.get("Updated"))
+            if updated:
+                r["updatedAt"] = updated
+            sale = d.get("SaleLocation")
+            ids = sale.get("UniverseIds") if isinstance(sale, dict) else None
+            if isinstance(ids, list):
+                r["universes"] = [i for i in ids if isinstance(i, int) and i > 0][:5]
+            if not r.get("createdAt") or "universes" not in r:
+                r["detailTry"] = r.get("detailTry", 0) + 1
         except RateLimited:
-            log("waktu dibuat: kena 429, dilanjutkan di jalan berikutnya")
+            log("detail: kena 429, dilanjutkan di jalan berikutnya")
             break
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
-                log(f"waktu dibuat: ditolak HTTP {e.code}, tahap ini dihentikan")
+                log(f"detail: ditolak HTTP {e.code}, tahap ini dihentikan")
                 break
-            r["createdTry"] = r.get("createdTry", 0) + 1
-            log(f"waktu dibuat {r['id']} gagal: {e}")
+            r["detailTry"] = r.get("detailTry", 0) + 1
+            log(f"detail {r['id']} gagal: {e}")
         except Exception as e:
-            r["createdTry"] = r.get("createdTry", 0) + 1
-            log(f"waktu dibuat {r['id']} gagal: {e}")
+            r["detailTry"] = r.get("detailTry", 0) + 1
+            log(f"detail {r['id']} gagal: {e}")
         time.sleep(2)
-    log(f"waktu dibuat: total terisi {sum(1 for r in final if r.get('createdAt'))} dari {len(final)}")
+    log(f"detail: {sum(1 for r in final if r.get('createdAt'))} punya waktu dibuat, "
+        f"{sum(1 for r in final if r.get('universes'))} punya game")
+
+
+def add_games(final):
+    """Ubah universe ID menjadi link halaman game."""
+    todo = [r for r in final if r.get("universes") and not r.get("games")]
+    ids = sorted({u for r in todo for u in r["universes"]})
+    found = {}
+    for i in range(0, len(ids), 50):
+        try:
+            d = get(GAMES, {"universeIds": ",".join(map(str, ids[i:i + 50]))})
+            for g in d.get("data", []):
+                place = g.get("rootPlaceId")
+                if isinstance(place, int) and place > 0:
+                    found[g.get("id")] = {"name": g.get("name") or "Game",
+                                          "url": f"https://www.roblox.com/games/{place}"}
+        except Exception as e:
+            log("data game gagal:", e)
+        time.sleep(1)
+    for r in todo:
+        games = [found[u] for u in r["universes"] if u in found]
+        if games:
+            r["games"] = games
+    log(f"game: {sum(1 for r in final if r.get('games'))} item punya link game")
 
 
 def add_models(final):
@@ -344,7 +389,7 @@ def main():
             "verified": bool(d.get("hasVerifiedBadge") or d.get("creatorHasVerifiedBadge")), "firstSeen": first,
         }
         rec.update(item_details(d))
-        for k in ("image", "imageHd", "model", "modelTry", "createdAt", "createdTry"):  # jangan ambil ulang
+        for k in ("image", "imageHd", "model", "modelTry", "createdAt", "detailTry", "universes", "games", "updatedAt"):  # jangan ambil ulang
             if k in prev:
                 rec[k] = prev[k]
         created = iso_or_none(d.get("itemCreatedUtc"))
@@ -379,7 +424,8 @@ def main():
         if not r.get("imageHd") and r["id"] in t420:
             r["imageHd"] = t420[r["id"]]
 
-    add_created(final)
+    add_details(final)
+    add_games(final)
     add_models(final)
 
     data = {
