@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:52:31+00:00",
+ "updated": "2026-12-18T21:53:08+00:00",
  "source": "catalog.roblox.com",
  "counts": {
   "upcoming": 0,
@@ -9,6 +9,1133 @@
  },
  "notes": "Bagian belum hadir hanya berisi item yang sudah terlihat di sistem Roblox sebelum dijual. Hadiah event dalam game yang belum diumumkan tidak punya data publik, jadi jumlahnya bisa kecil atau nol.",
  "items": [
+  {
+   "key": "Asset:130829049767975",
+   "id": 130829049767975,
+   "type": "Asset",
+   "at": 43,
+   "name": "pg chain",
+   "creator": "KEEZE",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/130829049767975",
+   "creatorUrl": "https://www.roblox.com/communities/269631353",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 0,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 1,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-17T18:40:53+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-b75c53c6de3b65367660f7e6753e96fe/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-b75c53c6de3b65367660f7e6753e96fe/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-17T18:40:53+00:00",
+   "universes": [
+    10768077094
+   ],
+   "games": [
+    {
+     "name": "Keeze INC",
+     "url": "https://www.roblox.com/games/115053313419352"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:112109696557418",
+   "id": 112109696557418,
+   "type": "Asset",
+   "at": 43,
+   "name": "🐼🌈🖤",
+   "creator": "bunfetti ʚ꩜ɞ",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/112109696557418",
+   "creatorUrl": "https://www.roblox.com/communities/548726851",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 2,
+   "sold": 0,
+   "maxPerUser": 2,
+   "favorites": 0,
+   "units": 2,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T20:13:02+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-c993eaa5df1e23fb179d3e6f0050f463/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-c993eaa5df1e23fb179d3e6f0050f463/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T20:13:02+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:78954932497044",
+   "id": 78954932497044,
+   "type": "Asset",
+   "at": 43,
+   "name": "Angelina Silver",
+   "creator": "crystaIlizes",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/78954932497044",
+   "creatorUrl": "https://www.roblox.com/users/11765560230/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 0,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 1,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-17T21:41:30+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-c24717c257d2feed79dd1caa6e29ca24/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-c24717c257d2feed79dd1caa6e29ca24/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T20:16:23+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:114745343227330",
+   "id": 114745343227330,
+   "type": "Asset",
+   "at": 8,
+   "name": "playdate",
+   "creator": "/tender",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/114745343227330",
+   "creatorUrl": "https://www.roblox.com/communities/654426692",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Head Accessories",
+   "placement": "Accessories | Head",
+   "totalQty": 1,
+   "sold": 0,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 1,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T05:21:34+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-6219121c2d8f5a9270c3b032b8bc52d7/150/150/Hat/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-6219121c2d8f5a9270c3b032b8bc52d7/420/420/Hat/Png/noFilter",
+   "updatedAt": "2026-12-18T05:21:34+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:76452370276366",
+   "id": 76452370276366,
+   "type": "Asset",
+   "at": 8,
+   "name": "Frostbound Monarch",
+   "creator": "La Shake",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/76452370276366",
+   "creatorUrl": "https://www.roblox.com/communities/405820432",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Head Accessories",
+   "placement": "Accessories | Head",
+   "totalQty": 15,
+   "sold": 1,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 14,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T19:53:29+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-4f1530f47bbcd1918caa905720d52759/150/150/Hat/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-4f1530f47bbcd1918caa905720d52759/420/420/Hat/Png/noFilter",
+   "updatedAt": "2026-12-18T19:53:29+00:00",
+   "universes": [
+    10781121313
+   ],
+   "games": [
+    {
+     "name": "[🎄CHRISTMAS] Make a Friends Empire",
+     "url": "https://www.roblox.com/games/128112461958159"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:98004189060003",
+   "id": 98004189060003,
+   "type": "Asset",
+   "at": 43,
+   "name": "kia",
+   "creator": "vnillas ugc",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/98004189060003",
+   "creatorUrl": "https://www.roblox.com/communities/654952180",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 0,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 1,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T14:00:29+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-aa34bc4c2596495faeedcfb5917bc71b/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-aa34bc4c2596495faeedcfb5917bc71b/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T14:00:29+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:81579273762512",
+   "id": 81579273762512,
+   "type": "Asset",
+   "at": 43,
+   "name": "reki necklace",
+   "creator": "fabu1osasholder",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/81579273762512",
+   "creatorUrl": "https://www.roblox.com/users/12053787270/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T19:26:42+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-6d125407fcb22a54ab3c6882b8a9cc5b/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-6d125407fcb22a54ab3c6882b8a9cc5b/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T19:26:42+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:111323424625135",
+   "id": 111323424625135,
+   "type": "Asset",
+   "at": 43,
+   "name": "nsx 1.0",
+   "creator": "wvxrae",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/111323424625135",
+   "creatorUrl": "https://www.roblox.com/users/176625870/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T19:18:09+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-40460a856f7d80f31e3779162908ec9b/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-40460a856f7d80f31e3779162908ec9b/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T19:18:09+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:115293899779260",
+   "id": 115293899779260,
+   "type": "Asset",
+   "at": 43,
+   "name": "nsx 1.0",
+   "creator": "wvxrae",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/115293899779260",
+   "creatorUrl": "https://www.roblox.com/users/176625870/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": null,
+   "favorites": 6,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T19:13:06+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-168774e527b5855e6fe7653d197c84eb/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-168774e527b5855e6fe7653d197c84eb/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T19:13:06+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:74535735737608",
+   "id": 74535735737608,
+   "type": "Asset",
+   "at": 43,
+   "name": "kingston",
+   "creator": "/Bwunicorn",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/74535735737608",
+   "creatorUrl": "https://www.roblox.com/communities/34897248",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 2,
+   "sold": 1,
+   "maxPerUser": 2,
+   "favorites": 0,
+   "units": 1,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T18:36:45+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-66cede953a481b075c2d4375208672fd/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-66cede953a481b075c2d4375208672fd/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T18:36:45+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:117664467266051",
+   "id": 117664467266051,
+   "type": "Asset",
+   "at": 43,
+   "name": "naomy 3.0",
+   "creator": "wvxrae",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/117664467266051",
+   "creatorUrl": "https://www.roblox.com/users/176625870/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 0,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 1,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-17T12:10:01+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-8836238c8a8a4e0b69d21c9f3143a7c7/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-8836238c8a8a4e0b69d21c9f3143a7c7/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-17T12:10:01+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:116303281630269",
+   "id": 116303281630269,
+   "type": "Asset",
+   "at": 43,
+   "name": "nicole deer",
+   "creator": "/nursweri",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/116303281630269",
+   "creatorUrl": "https://www.roblox.com/communities/936865635",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-02T22:15:10+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-73e652374285ee9ed70a30753f468846/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-73e652374285ee9ed70a30753f468846/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-02T22:15:10+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:128147728469174",
+   "id": 128147728469174,
+   "type": "Asset",
+   "at": 46,
+   "name": "Croissant’s French Birthday Cake🥐🇫🇷🎉🎂",
+   "creator": "Croissant Awesome Community",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/128147728469174",
+   "creatorUrl": "https://www.roblox.com/communities/15608376",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Back Accessories",
+   "placement": "Accessories | Back",
+   "totalQty": 25,
+   "sold": 4,
+   "maxPerUser": 1,
+   "favorites": 1,
+   "units": 21,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T17:17:47+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-1f00ed2847ce8a65f7154bc145fa41a2/150/150/BackAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-1f00ed2847ce8a65f7154bc145fa41a2/420/420/BackAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T18:40:08+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:107278740728167",
+   "id": 107278740728167,
+   "type": "Asset",
+   "at": 42,
+   "name": "B90's Special Mask",
+   "creator": "Backstreet Collective",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/107278740728167",
+   "creatorUrl": "https://www.roblox.com/communities/484079083",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Face Accessories",
+   "placement": "Accessories | Face",
+   "totalQty": 500,
+   "sold": 0,
+   "maxPerUser": 1,
+   "favorites": 0,
+   "units": 500,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-16T15:09:58+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-9ef40e94e6a1a436fff6437ff777f85d/150/150/FaceAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-9ef40e94e6a1a436fff6437ff777f85d/420/420/FaceAccessory/Png/noFilter",
+   "updatedAt": "2026-12-16T15:09:58+00:00",
+   "universes": [
+    10766488520
+   ],
+   "games": [
+    {
+     "name": "[FREE UGC] Block 90s (Old Layout)",
+     "url": "https://www.roblox.com/games/136778316322104"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:73742472663974",
+   "id": 73742472663974,
+   "type": "Asset",
+   "at": 45,
+   "name": "SP7",
+   "creator": "CaIIMeCONNI",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/73742472663974",
+   "creatorUrl": "https://www.roblox.com/users/654028073/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Front Accessories",
+   "placement": "Accessories | Front",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": 1,
+   "favorites": 5,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T17:17:13+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-53e68ac350182c83c3933bd379433538/150/150/FrontAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-53e68ac350182c83c3933bd379433538/420/420/FrontAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T17:17:13+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:94822665125333",
+   "id": 94822665125333,
+   "type": "Asset",
+   "at": 42,
+   "name": "sp7",
+   "creator": "CaIIMeCONNI",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/94822665125333",
+   "creatorUrl": "https://www.roblox.com/users/654028073/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Face Accessories",
+   "placement": "Accessories | Face",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": 1,
+   "favorites": 2,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T17:17:51+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-df70ecc16bae26b3cdc99eb6fe6ebbee/150/150/FaceAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-df70ecc16bae26b3cdc99eb6fe6ebbee/420/420/FaceAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T17:17:51+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:119924102698013",
+   "id": 119924102698013,
+   "type": "Asset",
+   "at": 46,
+   "name": "SP7",
+   "creator": "CaIIMeCONNI",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/119924102698013",
+   "creatorUrl": "https://www.roblox.com/users/654028073/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Back Accessories",
+   "placement": "Accessories | Back",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": 1,
+   "favorites": 2,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T17:15:19+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-bd10ba2d538aedd96e827a2d355fdb31/150/150/BackAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-bd10ba2d538aedd96e827a2d355fdb31/420/420/BackAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T17:15:19+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:113151796986948",
+   "id": 113151796986948,
+   "type": "Asset",
+   "at": 46,
+   "name": "sp7",
+   "creator": "CaIIMeCONNI",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/113151796986948",
+   "creatorUrl": "https://www.roblox.com/users/654028073/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Back Accessories",
+   "placement": "Accessories | Back",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": 1,
+   "favorites": 2,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T17:09:00+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-77f9fabb37f60157814e5e1ca4c8d691/150/150/BackAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-77f9fabb37f60157814e5e1ca4c8d691/420/420/BackAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T17:09:00+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:126160225816746",
+   "id": 126160225816746,
+   "type": "Asset",
+   "at": 43,
+   "name": "hina",
+   "creator": "iscle",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/126160225816746",
+   "creatorUrl": "https://www.roblox.com/communities/106959625",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 0,
+   "maxPerUser": null,
+   "favorites": 7,
+   "units": 1,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T04:08:16+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-c5faa24c54967b58390c8e9b0c2b9364/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-c5faa24c54967b58390c8e9b0c2b9364/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T04:08:16+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:126380226534260",
+   "id": 126380226534260,
+   "type": "Asset",
+   "at": 8,
+   "name": "Skullpin Tricorne",
+   "creator": "Rogue.gg",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/126380226534260",
+   "creatorUrl": "https://www.roblox.com/communities/265844681",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Head Accessories",
+   "placement": "Accessories | Head",
+   "totalQty": 150,
+   "sold": 4,
+   "maxPerUser": null,
+   "favorites": 4,
+   "units": 146,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-17T16:04:01+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-43e1e5bcd0f8ce7649dd6daac3ccf17e/150/150/Hat/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-43e1e5bcd0f8ce7649dd6daac3ccf17e/420/420/Hat/Png/noFilter",
+   "updatedAt": "2026-12-17T16:04:01+00:00",
+   "universes": [
+    10777040909
+   ],
+   "games": [
+    {
+     "name": "[ALPHA] The New World",
+     "url": "https://www.roblox.com/games/126464760839336"
+    }
+   ],
+   "modelTry": 1
+  },
+  {
+   "key": "Asset:79276205669660",
+   "id": 79276205669660,
+   "type": "Asset",
+   "at": 44,
+   "name": "robot arm left",
+   "creator": "PermPlace",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/79276205669660",
+   "creatorUrl": "https://www.roblox.com/communities/817205819",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Shoulder Accessories",
+   "placement": "Accessories | Shoulder",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": 1,
+   "favorites": 1,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T04:39:16+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-52096e66288bfd84a25638506e138fa6/150/150/ShoulderAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-52096e66288bfd84a25638506e138fa6/420/420/ShoulderAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T04:39:16+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ]
+  },
+  {
+   "key": "Asset:132971751949471",
+   "id": 132971751949471,
+   "type": "Asset",
+   "at": 8,
+   "name": "Sky Blue SparkIe Time Fedora",
+   "creator": "RobIoxᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠ",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/132971751949471",
+   "creatorUrl": "https://www.roblox.com/communities/321068112",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Head Accessories",
+   "placement": "Accessories | Head",
+   "totalQty": 6,
+   "sold": 3,
+   "maxPerUser": null,
+   "favorites": 1,
+   "units": 3,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-17T19:21:32+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-6b9c902122733c1768f731fb72f9686f/150/150/Hat/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-6b9c902122733c1768f731fb72f9686f/420/420/Hat/Png/noFilter",
+   "updatedAt": "2026-12-18T17:41:38+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ]
+  },
+  {
+   "key": "Asset:122518637457694",
+   "id": 122518637457694,
+   "type": "Asset",
+   "at": 8,
+   "name": "Red SparkIe Time Fedora",
+   "creator": "RobIoxᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠ",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/122518637457694",
+   "creatorUrl": "https://www.roblox.com/communities/321068112",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Head Accessories",
+   "placement": "Accessories | Head",
+   "totalQty": 6,
+   "sold": 4,
+   "maxPerUser": null,
+   "favorites": 2,
+   "units": 2,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-17T19:09:18+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-d7cafa70e2f82b69bea098f4ecfb0e1e/150/150/Hat/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-d7cafa70e2f82b69bea098f4ecfb0e1e/420/420/Hat/Png/noFilter",
+   "updatedAt": "2026-12-18T17:37:19+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ]
+  },
+  {
+   "key": "Asset:119164637295942",
+   "id": 119164637295942,
+   "type": "Asset",
+   "at": 43,
+   "name": "♡: hec",
+   "creator": "highx_o",
+   "creatorType": "Pengguna",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/119164637295942",
+   "creatorUrl": "https://www.roblox.com/users/6181226417/profile",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T16:38:36+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-b7be53b67850f400946492ea3fca1859/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-b7be53b67850f400946492ea3fca1859/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T16:50:03+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ]
+  },
+  {
+   "key": "Asset:102441224512692",
+   "id": 102441224512692,
+   "type": "Asset",
+   "at": 43,
+   "name": "bff n + t ᨳଓ",
+   "creator": "/sweetsie",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/102441224512692",
+   "creatorUrl": "https://www.roblox.com/communities/715592910",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Neck Accessories",
+   "placement": "Accessories | Neck",
+   "totalQty": 1,
+   "sold": 1,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T16:33:16+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-9cb91ab6163003ded928e49cb04bf13b/150/150/NeckAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-9cb91ab6163003ded928e49cb04bf13b/420/420/NeckAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T16:51:54+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ]
+  },
+  {
+   "key": "Asset:139682660473393",
+   "id": 139682660473393,
+   "type": "Asset",
+   "at": 42,
+   "name": "Cake of Kindness",
+   "creator": "Croissant Awesome Community",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/139682660473393",
+   "creatorUrl": "https://www.roblox.com/communities/15608376",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Face Accessories",
+   "placement": "Accessories | Face",
+   "totalQty": 2,
+   "sold": 2,
+   "maxPerUser": 1,
+   "favorites": 3,
+   "units": 0,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-11T15:24:24+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-520209e31fd92d32cbdd3b23264addd2/150/150/FaceAccessory/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-520209e31fd92d32cbdd3b23264addd2/420/420/FaceAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T16:48:45+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ]
+  },
+  {
+   "key": "Asset:123975929077634",
+   "id": 123975929077634,
+   "type": "Asset",
+   "at": 8,
+   "name": "BIack lron King of the Night",
+   "creator": "RobIoxᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠᅠ",
+   "creatorType": "Grup",
+   "status": "released",
+   "price": "0 Robux",
+   "releaseDate": "2026-12-18",
+   "emoji": "🎁",
+   "itemUrl": "https://www.roblox.com/catalog/123975929077634",
+   "creatorUrl": "https://www.roblox.com/communities/321068112",
+   "verified": false,
+   "firstSeen": "2026-12-18T21:53:08+00:00",
+   "typeName": "Head Accessories",
+   "placement": "Accessories | Head",
+   "totalQty": 6,
+   "sold": 2,
+   "maxPerUser": null,
+   "favorites": 0,
+   "units": 4,
+   "originalPrice": 0,
+   "bestPrice": null,
+   "hasResellers": false,
+   "saleLocation": "ExperiencesDevApiOnly",
+   "createdAt": "2026-12-18T18:02:44+00:00",
+   "image": "https://tr.rbxcdn.com/180DAY-39c866aa1d0bcb3a9f72e0c9f46a4578/150/150/Hat/Png/noFilter",
+   "imageHd": "https://tr.rbxcdn.com/180DAY-39c866aa1d0bcb3a9f72e0c9f46a4578/420/420/Hat/Png/noFilter",
+   "updatedAt": "2026-12-18T19:09:47+00:00",
+   "universes": [
+    5206433511
+   ],
+   "games": [
+    {
+     "name": "Flex UGC Codes",
+     "url": "https://www.roblox.com/games/15108736400"
+    }
+   ]
+  },
   {
    "key": "Asset:100712718880021",
    "id": 100712718880021,
@@ -28,18 +1155,18 @@
    "typeName": "Neck Accessories",
    "placement": "Accessories | Neck",
    "totalQty": 1,
-   "sold": 0,
+   "sold": 1,
    "maxPerUser": null,
    "favorites": 0,
-   "units": 1,
+   "units": 0,
    "originalPrice": 0,
    "bestPrice": null,
    "hasResellers": false,
    "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-18T16:29:32+00:00",
    "image": "https://tr.rbxcdn.com/180DAY-0e1965c64589342afc99928f6af635e0/150/150/NeckAccessory/Png/noFilter",
    "imageHd": "https://tr.rbxcdn.com/180DAY-0e1965c64589342afc99928f6af635e0/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-18T16:49:28+00:00",
+   "modelTry": 1,
+   "createdAt": "2026-12-18T16:29:32+00:00",
    "universes": [
     5206433511
    ],
@@ -49,7 +1176,7 @@
      "url": "https://www.roblox.com/games/15108736400"
     }
    ],
-   "modelTry": 1
+   "updatedAt": "2026-12-18T16:49:28+00:00"
   },
   {
    "key": "Asset:88711356630166",
@@ -78,10 +1205,10 @@
    "bestPrice": null,
    "hasResellers": false,
    "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-18T16:26:37+00:00",
    "image": "https://tr.rbxcdn.com/180DAY-5e2b803d89df6c1f4d7f90a6050e0736/150/150/NeckAccessory/Png/noFilter",
    "imageHd": "https://tr.rbxcdn.com/180DAY-5e2b803d89df6c1f4d7f90a6050e0736/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-18T16:42:40+00:00",
+   "modelTry": 1,
+   "createdAt": "2026-12-18T16:26:37+00:00",
    "universes": [
     5206433511
    ],
@@ -91,7 +1218,7 @@
      "url": "https://www.roblox.com/games/15108736400"
     }
    ],
-   "modelTry": 1
+   "updatedAt": "2026-12-18T16:42:40+00:00"
   },
   {
    "key": "Asset:131368101908024",
@@ -120,10 +1247,10 @@
    "bestPrice": null,
    "hasResellers": false,
    "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-18T16:24:01+00:00",
    "image": "https://tr.rbxcdn.com/180DAY-07f4f4346e212505c4f1b017bbd4d222/150/150/NeckAccessory/Png/noFilter",
    "imageHd": "https://tr.rbxcdn.com/180DAY-07f4f4346e212505c4f1b017bbd4d222/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-18T16:42:06+00:00",
+   "modelTry": 1,
+   "createdAt": "2026-12-18T16:24:01+00:00",
    "universes": [
     5206433511
    ],
@@ -133,7 +1260,7 @@
      "url": "https://www.roblox.com/games/15108736400"
     }
    ],
-   "modelTry": 1
+   "updatedAt": "2026-12-18T16:42:06+00:00"
   },
   {
    "key": "Asset:81288407140850",
@@ -1288,7 +2415,17 @@
    "saleLocation": "ExperiencesDevApiOnly",
    "createdAt": "2026-12-18T15:37:21+00:00",
    "image": "https://tr.rbxcdn.com/180DAY-a9b067bc8cae522a49e4bb3065a8c11d/150/150/DressSkirtAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-a9b067bc8cae522a49e4bb3065a8c11d/420/420/DressSkirtAccessory/Png/noFilter"
+   "imageHd": "https://tr.rbxcdn.com/180DAY-a9b067bc8cae522a49e4bb3065a8c11d/420/420/DressSkirtAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T15:55:42+00:00",
+   "universes": [
+    5114363215
+   ],
+   "games": [
+    {
+     "name": "🔥 UGC Limited Codes",
+     "url": "https://www.roblox.com/games/14842238611"
+    }
+   ]
   },
   {
    "key": "Asset:109316903730263",
@@ -1319,7 +2456,17 @@
    "saleLocation": "ExperiencesDevApiOnly",
    "createdAt": "2026-12-15T10:27:51+00:00",
    "image": "https://tr.rbxcdn.com/180DAY-790793f47d6cd974ffcf185d445e16f3/150/150/JacketAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-790793f47d6cd974ffcf185d445e16f3/420/420/JacketAccessory/Png/noFilter"
+   "imageHd": "https://tr.rbxcdn.com/180DAY-790793f47d6cd974ffcf185d445e16f3/420/420/JacketAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T15:30:20+00:00",
+   "universes": [
+    10787675052
+   ],
+   "games": [
+    {
+     "name": "🎄 Avatar Catalog Outfits [FREE UGC]",
+     "url": "https://www.roblox.com/games/70668068295098"
+    }
+   ]
   },
   {
    "key": "Asset:76761094559861",
@@ -1350,7 +2497,17 @@
    "saleLocation": "ExperiencesDevApiOnly",
    "createdAt": "2026-12-17T16:24:56+00:00",
    "image": "https://tr.rbxcdn.com/180DAY-4f264be62e8ec157afda26e8ed96ec8a/150/150/ShirtAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-4f264be62e8ec157afda26e8ed96ec8a/420/420/ShirtAccessory/Png/noFilter"
+   "imageHd": "https://tr.rbxcdn.com/180DAY-4f264be62e8ec157afda26e8ed96ec8a/420/420/ShirtAccessory/Png/noFilter",
+   "updatedAt": "2026-12-18T07:01:58+00:00",
+   "universes": [
+    10787675052
+   ],
+   "games": [
+    {
+     "name": "🎄 Avatar Catalog Outfits [FREE UGC]",
+     "url": "https://www.roblox.com/games/70668068295098"
+    }
+   ]
   },
   {
    "key": "Asset:95633999016561",
@@ -10615,1109 +11772,6 @@
      "url": "https://www.roblox.com/games/15108736400"
     }
    ]
-  },
-  {
-   "key": "Asset:105216240775196",
-   "id": 105216240775196,
-   "type": "Asset",
-   "at": 43,
-   "name": "xoe 3.0",
-   "creator": "tailpulling",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/105216240775196",
-   "creatorUrl": "https://www.roblox.com/users/228180052/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T04:20:50+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-3a3d05e980b043f90ea8bedc9c4b3038/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-3a3d05e980b043f90ea8bedc9c4b3038/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T04:20:50+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ]
-  },
-  {
-   "key": "Asset:106938193827436",
-   "id": 106938193827436,
-   "type": "Asset",
-   "at": 8,
-   "name": "jurey tiara",
-   "creator": "tailpulling",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/106938193827436",
-   "creatorUrl": "https://www.roblox.com/users/228180052/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 1,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 1,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T04:25:39+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-a7bb44b36717077afefc505cf518f80a/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-a7bb44b36717077afefc505cf518f80a/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-17T04:25:39+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ]
-  },
-  {
-   "key": "Asset:86292297900496",
-   "id": 86292297900496,
-   "type": "Asset",
-   "at": 47,
-   "name": "^^",
-   "creator": "DAYBR3AK",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/86292297900496",
-   "creatorUrl": "https://www.roblox.com/communities/5906252",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Waist Accessories",
-   "placement": "Accessories | Waist",
-   "totalQty": 1,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 2,
-   "units": 1,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T01:04:08+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-3fe39618dd5bbac8b9dbd6be7de52560/150/150/WaistAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-3fe39618dd5bbac8b9dbd6be7de52560/420/420/WaistAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T01:04:08+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ]
-  },
-  {
-   "key": "Asset:113603148837644",
-   "id": 113603148837644,
-   "type": "Asset",
-   "at": 43,
-   "name": "υ˶˃ ﻌ ˂˶υ tayari pinkie collar 1.0",
-   "creator": "prettythingsdecaying",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/113603148837644",
-   "creatorUrl": "https://www.roblox.com/users/474608916/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T01:16:06+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-e8ca9dadc6f684650595c86910fb9fcb/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-e8ca9dadc6f684650595c86910fb9fcb/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T06:21:24+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ]
-  },
-  {
-   "key": "Asset:88262813394575",
-   "id": 88262813394575,
-   "type": "Asset",
-   "at": 8,
-   "name": "White cowboy hat 🎩",
-   "creator": "blocky's avatars",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/88262813394575",
-   "creatorUrl": "https://www.roblox.com/communities/32009005",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 3,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 3,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-13T13:02:02+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-a83c666cab40edd95558f3b32d892d3b/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-a83c666cab40edd95558f3b32d892d3b/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-17T06:29:41+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ]
-  },
-  {
-   "key": "Asset:125948003655231",
-   "id": 125948003655231,
-   "type": "Asset",
-   "at": 46,
-   "name": "Larpbuu's Birthday Cake",
-   "creator": "Eggsclusive Team",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/125948003655231",
-   "creatorUrl": "https://www.roblox.com/communities/10601897",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Back Accessories",
-   "placement": "Accessories | Back",
-   "totalQty": 4,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 4,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T03:27:07+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-e6bb8f84a359fa42676dc650a6b67ea6/150/150/BackAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-e6bb8f84a359fa42676dc650a6b67ea6/420/420/BackAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T03:27:07+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ]
-  },
-  {
-   "key": "Asset:118897521514057",
-   "id": 118897521514057,
-   "type": "Asset",
-   "at": 44,
-   "name": "Left shoulder black",
-   "creator": "biggerboipl",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/118897521514057",
-   "creatorUrl": "https://www.roblox.com/users/2049841793/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Shoulder Accessories",
-   "placement": "Accessories | Shoulder",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T03:16:40+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-b3f341c63b3157f5dab406b823f8dd4a/150/150/ShoulderAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-b3f341c63b3157f5dab406b823f8dd4a/420/420/ShoulderAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T03:16:40+00:00",
-   "universes": [
-    10240937562
-   ],
-   "games": [
-    {
-     "name": "Chicken",
-     "url": "https://www.roblox.com/games/128676485008063"
-    }
-   ]
-  },
-  {
-   "key": "Asset:96904617442958",
-   "id": 96904617442958,
-   "type": "Asset",
-   "at": 44,
-   "name": "Right shoulder black",
-   "creator": "biggerboipl",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/96904617442958",
-   "creatorUrl": "https://www.roblox.com/users/2049841793/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Shoulder Accessories",
-   "placement": "Accessories | Shoulder",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T03:16:11+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-141b2d40404a2e8f55339770a08d33f7/150/150/ShoulderAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-141b2d40404a2e8f55339770a08d33f7/420/420/ShoulderAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T03:16:11+00:00",
-   "universes": [
-    10240937562
-   ],
-   "games": [
-    {
-     "name": "Chicken",
-     "url": "https://www.roblox.com/games/128676485008063"
-    }
-   ]
-  },
-  {
-   "key": "Asset:122910844690327",
-   "id": 122910844690327,
-   "type": "Asset",
-   "at": 8,
-   "name": "Starry Butterfly Makeup Face",
-   "creator": "PSYRA ARCHIVES",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/122910844690327",
-   "creatorUrl": "https://www.roblox.com/communities/34870797",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 1,
-   "sold": 0,
-   "maxPerUser": null,
-   "favorites": 0,
-   "units": 1,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-17T03:38:12+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-eaef3ecd7a8476f81868d034a659b306/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-eaef3ecd7a8476f81868d034a659b306/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-17T03:38:12+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ]
-  },
-  {
-   "key": "Asset:109476843640877",
-   "id": 109476843640877,
-   "type": "Asset",
-   "at": 72,
-   "name": "熙櫻雫香香制服[限定]",
-   "creator": "熙櫻雫UGC獵人據點",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/109476843640877",
-   "creatorUrl": "https://www.roblox.com/communities/35517716",
-   "verified": false,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Layered Clothing",
-   "placement": "Clothing | Dress/Skirt",
-   "totalQty": 10,
-   "sold": 1,
-   "maxPerUser": 1,
-   "favorites": 96,
-   "units": 9,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-11-19T12:18:33+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-90698422d334f1e8ca66985679780cd4/150/150/DressSkirtAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-90698422d334f1e8ca66985679780cd4/420/420/DressSkirtAccessory/Png/noFilter"
-  },
-  {
-   "key": "Asset:139172268750998",
-   "id": 139172268750998,
-   "type": "Asset",
-   "at": 67,
-   "name": "YSD Y2k Red Hoodie Jacket (Slightly Emmisive)",
-   "creator": "Pool Paul Games",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/139172268750998",
-   "creatorUrl": "https://www.roblox.com/communities/756080550",
-   "verified": true,
-   "firstSeen": "2026-12-17T09:40:25+00:00",
-   "typeName": "Layered Clothing",
-   "placement": "Clothing | Jacket",
-   "totalQty": 109,
-   "sold": 23,
-   "maxPerUser": null,
-   "favorites": 165,
-   "units": 86,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-01T04:12:54+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-05d6dfaea8a4db9633d574a49d55c01e/150/150/JacketAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-05d6dfaea8a4db9633d574a49d55c01e/420/420/JacketAccessory/Png/noFilter"
-  },
-  {
-   "key": "Asset:138290590368091",
-   "id": 138290590368091,
-   "type": "Asset",
-   "at": 8,
-   "name": "commission",
-   "creator": "boomies commissions!!",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/138290590368091",
-   "creatorUrl": "https://www.roblox.com/communities/434901392",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 1,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 1,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-14T23:25:40+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-50075ed00ac32fd11aeebfcefe24770c/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-50075ed00ac32fd11aeebfcefe24770c/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-14T23:25:40+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:111327539151621",
-   "id": 111327539151621,
-   "type": "Asset",
-   "at": 43,
-   "name": "🍩🐾 1.0 neko para justin chocola collar",
-   "creator": "prettythingsdecaying",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/111327539151621",
-   "creatorUrl": "https://www.roblox.com/users/474608916/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T22:45:15+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-d181260d132d145cfc4d69262ebeb711/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-d181260d132d145cfc4d69262ebeb711/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T01:09:59+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:96749303231909",
-   "id": 96749303231909,
-   "type": "Asset",
-   "at": 43,
-   "name": "/Pawsifii",
-   "creator": "aw_lyssa",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/96749303231909",
-   "creatorUrl": "https://www.roblox.com/users/4613682743/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-15T21:24:34+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-eca93bba5144e3df3f1e6fd98aad884e/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-eca93bba5144e3df3f1e6fd98aad884e/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-15T21:24:34+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:114637226378232",
-   "id": 114637226378232,
-   "type": "Asset",
-   "at": 8,
-   "name": "Gilded Grotto Burlap Krampus Mimic Gift 6 of 13",
-   "creator": "Crimsyn & Lavender",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/114637226378232",
-   "creatorUrl": "https://www.roblox.com/communities/684511110",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 5,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 5,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-08T21:49:46+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-689ff6447425b99e2ad68ca9eb26220f/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-689ff6447425b99e2ad68ca9eb26220f/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-17T01:07:25+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:81343520678650",
-   "id": 81343520678650,
-   "type": "Asset",
-   "at": 43,
-   "name": "maria ugc",
-   "creator": "siixkai ugc",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/81343520678650",
-   "creatorUrl": "https://www.roblox.com/communities/151315017",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 2,
-   "sold": 2,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T22:00:48+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-020d78183f2ec4747d0ddbb9229f440d/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-020d78183f2ec4747d0ddbb9229f440d/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-16T22:00:48+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:110545240871011",
-   "id": 110545240871011,
-   "type": "Asset",
-   "at": 43,
-   "name": "Sean 3.0♡ˎˊ˗",
-   "creator": "Kiwii Ugc",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/110545240871011",
-   "creatorUrl": "https://www.roblox.com/communities/1080342068",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 3,
-   "sold": 0,
-   "maxPerUser": null,
-   "favorites": 0,
-   "units": 3,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T18:28:36+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-9a07748c8224b6d50e47950eb803571b/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-9a07748c8224b6d50e47950eb803571b/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-17T01:07:50+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:110077406659362",
-   "id": 110077406659362,
-   "type": "Asset",
-   "at": 43,
-   "name": "ms.4",
-   "creator": "PattersonIsaac9",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/110077406659362",
-   "creatorUrl": "https://www.roblox.com/users/7623687220/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 2,
-   "sold": 2,
-   "maxPerUser": 2,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T22:25:18+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-213e166361be3ec10d7ede800d7f263d/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-213e166361be3ec10d7ede800d7f263d/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-16T22:25:18+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:116798044594933",
-   "id": 116798044594933,
-   "type": "Asset",
-   "at": 43,
-   "name": "mia ♡",
-   "creator": "oukasangel",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/116798044594933",
-   "creatorUrl": "https://www.roblox.com/users/8472423085/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": null,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-11T15:28:39+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-2bd1c8d199bd1b1c8ef32c4cc9c01323/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-2bd1c8d199bd1b1c8ef32c4cc9c01323/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-11T15:28:39+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:108190287692256",
-   "id": 108190287692256,
-   "type": "Asset",
-   "at": 43,
-   "name": "grey cat rachael ʚɞ",
-   "creator": "'banana pie",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/108190287692256",
-   "creatorUrl": "https://www.roblox.com/communities/828949219",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": null,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T21:48:25+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-05f943c5e5e4116e49fb001536ce5d4f/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-05f943c5e5e4116e49fb001536ce5d4f/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-16T21:48:25+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:106031157388278",
-   "id": 106031157388278,
-   "type": "Asset",
-   "at": 43,
-   "name": "grey cat sophia ʚɞ",
-   "creator": "'banana pie",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/106031157388278",
-   "creatorUrl": "https://www.roblox.com/communities/828949219",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 1,
-   "maxPerUser": null,
-   "favorites": 0,
-   "units": 0,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T21:45:00+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-5ec47a0f43bb6b43498309c42a1879c8/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-5ec47a0f43bb6b43498309c42a1879c8/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-16T21:45:00+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:114663281586975",
-   "id": 114663281586975,
-   "type": "Asset",
-   "at": 8,
-   "name": "(CODE: NFM) 1/1 24K Golden Cryzora Crown",
-   "creator": "all unknown",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/114663281586975",
-   "creatorUrl": "https://www.roblox.com/communities/782134097",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 1,
-   "sold": 0,
-   "maxPerUser": null,
-   "favorites": 40,
-   "units": 1,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T01:30:05+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-c94b8b1d3d0c981e3ac968c29d0cd7cd/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-c94b8b1d3d0c981e3ac968c29d0cd7cd/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-17T00:06:25+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:138201490852130",
-   "id": 138201490852130,
-   "type": "Asset",
-   "at": 8,
-   "name": "Christmas Traffic Cone",
-   "creator": "Untitled Whales",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/138201490852130",
-   "creatorUrl": "https://www.roblox.com/communities/934682899",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 10,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 1,
-   "units": 10,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T19:52:43+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-c46cae97091321d8b0df29009659cc54/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-c46cae97091321d8b0df29009659cc54/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-16T19:52:43+00:00",
-   "universes": [
-    10513472438
-   ],
-   "games": [
-    {
-     "name": "[❄️] Roll a UGC",
-     "url": "https://www.roblox.com/games/93542959520760"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:74127986833357",
-   "id": 74127986833357,
-   "type": "Asset",
-   "at": 8,
-   "name": "Frozen Traffic Cone",
-   "creator": "Untitled Whales",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/74127986833357",
-   "creatorUrl": "https://www.roblox.com/communities/934682899",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 10,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 10,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T19:58:31+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-b6fe4da15684531a5a34331461f42e80/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-b6fe4da15684531a5a34331461f42e80/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-16T19:58:31+00:00",
-   "universes": [
-    10513472438
-   ],
-   "games": [
-    {
-     "name": "[❄️] Roll a UGC",
-     "url": "https://www.roblox.com/games/93542959520760"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:114865567977043",
-   "id": 114865567977043,
-   "type": "Asset",
-   "at": 43,
-   "name": "locket 3.0",
-   "creator": "chlawsy",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/114865567977043",
-   "creatorUrl": "https://www.roblox.com/communities/503791467",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 2,
-   "sold": 1,
-   "maxPerUser": 2,
-   "favorites": 0,
-   "units": 1,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T20:52:35+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-52aba44941c89bbd2f0255164f80ab49/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-52aba44941c89bbd2f0255164f80ab49/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-16T23:44:18+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:102289372128301",
-   "id": 102289372128301,
-   "type": "Asset",
-   "at": 8,
-   "name": "LOLRAD V2",
-   "creator": "Burgity Christmas sale",
-   "creatorType": "Grup",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/102289372128301",
-   "creatorUrl": "https://www.roblox.com/communities/194680431",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Head Accessories",
-   "placement": "Accessories | Head",
-   "totalQty": 6,
-   "sold": 3,
-   "maxPerUser": 1,
-   "favorites": 5,
-   "units": 3,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T22:14:28+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-e0e224d2ba84a4509b13587ada74ea21/150/150/Hat/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-e0e224d2ba84a4509b13587ada74ea21/420/420/Hat/Png/noFilter",
-   "updatedAt": "2026-12-16T22:14:28+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
-  },
-  {
-   "key": "Asset:100302700771893",
-   "id": 100302700771893,
-   "type": "Asset",
-   "at": 43,
-   "name": "JunkerCrows Necklace",
-   "creator": "Eisenhers",
-   "creatorType": "Pengguna",
-   "status": "released",
-   "price": "0 Robux",
-   "releaseDate": "2026-12-17",
-   "emoji": "🎁",
-   "itemUrl": "https://www.roblox.com/catalog/100302700771893",
-   "creatorUrl": "https://www.roblox.com/users/3808269668/profile",
-   "verified": false,
-   "firstSeen": "2026-12-17T02:46:45+00:00",
-   "typeName": "Neck Accessories",
-   "placement": "Accessories | Neck",
-   "totalQty": 1,
-   "sold": 0,
-   "maxPerUser": 1,
-   "favorites": 0,
-   "units": 1,
-   "originalPrice": 0,
-   "bestPrice": null,
-   "hasResellers": false,
-   "saleLocation": "ExperiencesDevApiOnly",
-   "createdAt": "2026-12-16T20:56:00+00:00",
-   "image": "https://tr.rbxcdn.com/180DAY-fa88ab0d111e41c4c5b8730369ef7eef/150/150/NeckAccessory/Png/noFilter",
-   "imageHd": "https://tr.rbxcdn.com/180DAY-fa88ab0d111e41c4c5b8730369ef7eef/420/420/NeckAccessory/Png/noFilter",
-   "updatedAt": "2026-12-16T20:56:00+00:00",
-   "universes": [
-    5206433511
-   ],
-   "games": [
-    {
-     "name": "Flex UGC Codes",
-     "url": "https://www.roblox.com/games/15108736400"
-    }
-   ],
-   "modelTry": 1
   }
  ]
 }
